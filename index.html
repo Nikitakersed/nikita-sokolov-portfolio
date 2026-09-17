@@ -285,6 +285,56 @@
       min-height: 74px;
     }
 
+    .experience-wide {
+      grid-column: 1 / -1;
+      min-height: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .experience-wide > .label {
+      margin: 0;
+      padding: 12px 12px 10px;
+    }
+
+    .experience-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid #000;
+      border-left: 1px solid #000;
+    }
+
+    .experience-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: baseline;
+      min-height: 48px;
+      padding: 10px 12px;
+      border-right: 1px solid #000;
+      border-bottom: 1px solid #000;
+      font-size: 11px;
+      line-height: 1.25;
+    }
+
+    .experience-item strong {
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .experience-item span {
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .experience-item:last-child {
+      grid-column: 1 / -1;
+    }
+
     .metric strong {
       display: block;
       margin-bottom: 6px;
@@ -977,7 +1027,8 @@
       .gif-grid.three,
       .small-projects,
       .asset-grid,
-      .ke-board {
+      .ke-board,
+      .experience-list {
         grid-template-columns: 1fr;
       }
 
@@ -1007,6 +1058,11 @@
       .photo-frame,
       .photo-frame img {
         min-height: clamp(390px, 112vw, 520px);
+      }
+
+      .experience-item {
+        min-height: 44px;
+        padding: 10px;
       }
 
       .project-gallery,
@@ -1099,6 +1155,16 @@
             <div class="info-cell"><b>Video</b>Direction, line production, location coordination, props and rollout</div>
             <div class="info-cell"><b>Visual</b>Cover art, illustration, painting, editorial image systems</div>
             <div class="info-cell"><b>Fashion</b>KЁ clothing concept / bandana / styling system</div>
+            <div class="info-cell experience-wide">
+              <b class="label">Experience</b>
+              <div class="experience-list">
+                <div class="experience-item"><strong>DeFrens</strong><span>2024 — present</span></div>
+                <div class="experience-item"><strong>Grabber</strong><span>2021 — 2023</span></div>
+                <div class="experience-item"><strong>Demax</strong><span>January 2026 — present</span></div>
+                <div class="experience-item"><strong>whatsonthestar</strong><span>2022</span></div>
+                <div class="experience-item"><strong>808RUS → KЁRSED</strong><span>2019 — present</span></div>
+              </div>
+            </div>
             <div class="info-cell education-wide"><b>Education</b>Mussorgsky College of Music / Music Theory Specialist / Saint Petersburg / 2019. College of Arts named after P.I. Ivanov-Radkevich / Krasnoyarsk / 2014.</div>
           </div>
         </div>
