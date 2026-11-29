@@ -232,7 +232,10 @@
     /* soundtracks */
     .bgm .gal { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 2.4mm; height: 86mm; }
     .bgm .two { grid-template-columns: 1fr 1fr 62mm; gap: 8mm; }
-    .bgm .ad { align-self: stretch; align-content: end; padding: 6mm; background: var(--tint); }
+    .bgm .ad { align-content: start; }
+    .bgm .ad .pic img { object-position: center 30%; }
+    .lost { margin-top: -2mm; padding: 2.4mm 3.4mm; background: var(--tint); border-left: 1mm solid var(--muted); color: var(--soft); font-size: 7.2pt; line-height: 1.4; }
+    .lost b { color: var(--ink); font-weight: 600; }
     .bgm .ad .qr { margin-top: 2mm; }
 
     /* video */
@@ -439,11 +442,12 @@
           <p>Virtual music project founded by me. The 808 region existed as an administrative unit in an alternative universe; the project later evolved into KЁRSED after the start of the war in Ukraine.</p>
           <p>The project grew with each release: music, covers, music videos, cartoons and live shows formed one self-contained world.</p>
           <div class="stats">
-            <div class="stat"><strong>500K+</strong><span>streams on digital platforms</span></div>
+            <div class="stat"><strong>500K+</strong><span>streams on digital platforms*</span></div>
             <div class="stat"><strong>10</strong><span>live shows in Russia</span></div>
           </div>
           <p>Over the years my sound caught the attention of several major artists, including Хаски, Паша Техник, Чистая муть, New Sylveon and PopStarBills.</p>
           <p>I also made an artistic statement in support of Sviatlana Tsikhanouskaya after the falsification of elections in Belarus in 2020.</p>
+          <p style="font-size:6.8pt;color:var(--muted)">* Earlier distribution platform; account access lost, see the note on page 4.</p>
           <div class="qrs" style="margin-top:2mm">
             <figure class="qr sm"><img src="print_assets/qr/apple_music.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Apple Music</b><span>808RUS</span></figcaption></figure>
             <figure class="qr sm"><img src="print_assets/qr/vk_live.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Live video</b><span>VK</span></figcaption></figure>
@@ -480,7 +484,7 @@
   <!-- ===================== AUDIENCE ===================== -->
   <section class="sheet audience">
     <div class="runner"><span>Music</span><span>4</span></div>
-    <div class="body page-grid" style="grid-template-rows:auto auto 1fr">
+    <div class="body page-grid" style="grid-template-rows:auto auto auto 1fr">
       <div class="head">
         <div><span class="eyebrow">808RUS / KЁRSED · audience</span><h2>Audience and reach</h2></div>
         <p>Plays, streams and views across platforms, taken from each platform’s own statistics.</p>
@@ -491,6 +495,7 @@
         <div><strong>38.9K</strong><span>views of the music video “Как дела?” on VK Video</span></div>
         <div><strong>33K</strong><span>views on the top Instagram video; several more at 10K–29K</span></div>
       </div>
+      <p class="lost"><b>Note on earlier figures.</b> 808RUS releases from 2017–2022 (500K+ streams) were distributed through an earlier platform whose only login was through VK. Access to that account has been lost and cannot be restored from outside Russia, so its play counts and royalty reports can no longer be exported. The figures above cover only the accounts I can still access.</p>
       <div class="proofs">
         <div class="col">
           <figure class="fig"><div class="pic shot"><img src="print_assets/reach/soundcloud.jpg" alt="SoundCloud insights: 140,251 plays since 2016"></div><figcaption>SoundCloud insights, 2016 — present</figcaption></figure>
@@ -566,9 +571,10 @@
           <p>Original background music for a large-scale cryo performance built around cold, fog, choreography and physical movement.</p>
         </div>
         <div class="text ad">
-          <span class="meta-line">Snake Swan Store · advertising</span>
+          <div class="pic" style="height:86mm"><img src="print_assets/reach/snake_swan.jpg" alt="Snake Swan Store advertisement, still"></div>
+          <span class="meta-line" style="margin-top:1mm">Snake Swan Store · advertising · 2025</span>
           <h3>Snake Swan Store</h3>
-          <p>Music for a Snake Swan Store advertisement: an original track written and produced to carry the ad’s mood and pacing.</p>
+          <p>Sound for a Snake Swan Store clothing ad directed by @tildagon. 18K views on my Instagram.</p>
           <figure class="qr"><img src="print_assets/qr/snake_swan.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Watch the ad</b><span>Instagram</span></figcaption></figure>
         </div>
       </div>
