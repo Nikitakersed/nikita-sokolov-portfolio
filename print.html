@@ -220,6 +220,16 @@
     .music .block:first-child .qr img { width: 13mm; height: 13mm; }
     .tracklist { display: grid; grid-template-columns: 1fr 1fr; gap: 3.4mm 5mm; }
 
+    /* page 2 without images: larger type */
+    .tabs .col { gap: 6mm; }
+    .tabs .intro { font-size: 10pt; line-height: 1.55; }
+    .tabs .checks { grid-template-columns: 1fr; gap: 3mm; }
+    .tabs .checks li { font-size: 9pt; padding-left: 8mm; }
+    .tabs .checks li::before { font-size: 8.4pt; }
+    .tabs .role p { font-size: 9.2pt; line-height: 1.55; }
+    .tabs .work { grid-template-columns: 1fr; gap: 2.4mm; }
+    .tabs .work li { font-size: 9pt; }
+    .tabs .verdicts div { font-size: 8.2pt; }
     /* audience */
     .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6mm; padding-bottom: 4mm; border-bottom: .25mm solid var(--rule); }
     .kpis strong { display: block; font-family: var(--serif); font-size: 30pt; font-weight: 500; line-height: 1; color: var(--accent); }
@@ -370,17 +380,6 @@
         <p class="intro">Songsterr is an interactive library of guitar, bass and drum tabs. A tab there is a complete score: every note, its rhythm, the tempo, the tuning and each instrument of the song as a separate track, played back in sync with the original recording. The library is written by the community: any user can submit a new revision of a tab. Moderators review those revisions and decide which version musicians will actually learn from.</p>
 
         <div>
-          <span class="eyebrow" style="margin-bottom:1.6mm">How to read a tab</span>
-          <figure class="tabfig"><img src="print_assets/tab_read.svg" alt="One measure of guitar tablature"></figure>
-          <div class="legend" style="margin-top:2mm">
-            <div><b>Six lines</b>the six strings, high e at the top, low E at the bottom</div>
-            <div><b>Numbers</b>which fret to press; 0 is an open string</div>
-            <div><b>Stems below</b>the rhythm: here, eight beamed eighth notes</div>
-            <div><b>Above the staff</b>section name, tempo, tuning, chords and techniques</div>
-          </div>
-        </div>
-
-        <div>
           <span class="eyebrow" style="margin-bottom:2mm">What I check in every revision</span>
           <ol class="checks">
             <li><b>Pitch.</b> Every note against the recording, by ear: the right fret on the right string.</li>
@@ -408,15 +407,6 @@
             <li><b>Editing contributions.</b> Reviewing, correcting and approving user revisions.</li>
             <li><b>AI models.</b> Working with AI models: evaluating their output and training them on musically correct data.</li>
           </ul>
-        </div>
-
-        <div>
-          <div class="diff">
-            <figure class="before"><span class="tag">Before · submitted</span><div class="tabfig"><img src="print_assets/tab_before.svg" alt="Submitted measure with errors"></div>
-              <p>Beat 3: fret 4 on the A string, but the recording plays fret 2. Beat 4: written as one quarter note, but there are two eighth notes, so a note is missing.</p></figure>
-            <figure class="after"><span class="tag">After · corrected</span><div class="tabfig"><img src="print_assets/tab_after.svg" alt="Corrected measure"></div>
-              <p>Pitch fixed and rhythm restored to the full eighth-note figure. Playback now matches the record bar for bar.</p></figure>
-          </div>
         </div>
 
         <div>
