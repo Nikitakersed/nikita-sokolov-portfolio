@@ -140,7 +140,7 @@
     .qr b { display: block; font-size: 7.2pt; font-weight: 600; color: var(--ink); }
     .qr span { display: block; color: var(--muted); font-size: 6.4pt; line-height: 1.3; }
     .qr.sm img { width: 14mm; height: 14mm; }
-    .qr.lg img { width: 23mm; height: 23mm; }
+    .qr.lg img { width: 20mm; height: 20mm; }
 
     /* ---------- 01 cover ---------- */
     .cover .body { grid-template-columns: 84mm 1fr; gap: 11mm; }
@@ -218,6 +218,17 @@
     .music .merch { height: 52mm; margin-top: 2mm; }
     .tracklist { display: grid; grid-template-columns: 1fr 1fr; gap: 3.4mm 5mm; }
 
+    /* audience */
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6mm; padding-bottom: 4mm; border-bottom: .25mm solid var(--rule); }
+    .kpis strong { display: block; font-family: var(--serif); font-size: 30pt; font-weight: 500; line-height: 1; color: var(--accent); }
+    .kpis span { display: block; margin-top: 1.4mm; color: var(--soft); font-size: 7.2pt; line-height: 1.35; }
+    .proofs { display: grid; grid-template-columns: 1fr 40mm 40mm 34mm; gap: 5mm; min-height: 0; }
+    .proofs .col { display: grid; grid-template-rows: 1fr 1fr; gap: 4mm; min-height: 0; }
+    .proofs .shot { background: #111; }
+    .proofs .shot img { object-fit: contain; }
+    .proofs figcaption { margin-top: 1.2mm; font-size: 8pt; }
+    .qcol { display: grid; gap: 5mm; align-content: start; }
+
     /* soundtracks */
     .bgm .gal { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 2.4mm; height: 86mm; }
     .bgm .two { grid-template-columns: 1fr 1fr 62mm; gap: 8mm; }
@@ -253,7 +264,9 @@
     .contact .body { grid-template-rows: 1fr auto; }
     .contact h2 { font-size: 70pt; line-height: .95; }
     .contact .lead { font-family: var(--serif); font-size: 15pt; color: var(--soft); margin-top: 4mm; }
-    .contact .qrs { justify-content: space-between; padding-top: 5mm; border-top: .25mm solid var(--rule); }
+    .contact .qrs { justify-content: space-between; flex-wrap: nowrap; gap: 3mm; padding-top: 5mm; border-top: .25mm solid var(--rule); }
+    .contact .qr.lg img { width: 18mm; height: 18mm; }
+    .contact .qr span { overflow-wrap: anywhere; }
     .contact .fine { margin-top: 5mm; color: var(--muted); font-size: 7pt; }
 
     /* ---------- screen helper ---------- */
@@ -283,7 +296,7 @@
 <body>
 
   <div class="printbar">
-    <span>Print edition · A4 landscape · 11 pages</span>
+    <span>Print edition · A4 landscape · 12 pages</span>
     <button type="button" onclick="window.print()">Print / Save PDF</button>
     <a href="./">Web version</a>
   </div>
@@ -434,6 +447,8 @@
           <div class="qrs" style="margin-top:2mm">
             <figure class="qr sm"><img src="print_assets/qr/apple_music.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Apple Music</b><span>808RUS</span></figcaption></figure>
             <figure class="qr sm"><img src="print_assets/qr/vk_live.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Live video</b><span>VK</span></figcaption></figure>
+            <figure class="qr sm"><img src="print_assets/qr/vk_kak_dela.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Как дела?</b><span>38.9K views · VK Video</span></figcaption></figure>
+            <figure class="qr sm"><img src="print_assets/qr/soundcloud.svg" alt=""><figcaption style="margin:0;font:inherit"><b>SoundCloud</b><span>140K+ plays</span></figcaption></figure>
           </div>
         </div>
       </div>
@@ -462,9 +477,39 @@
     </div>
   </section>
 
+  <!-- ===================== AUDIENCE ===================== -->
+  <section class="sheet audience">
+    <div class="runner"><span>Music</span><span>4</span></div>
+    <div class="body page-grid" style="grid-template-rows:auto auto 1fr">
+      <div class="head">
+        <div><span class="eyebrow">808RUS / KЁRSED · audience</span><h2>Audience and reach</h2></div>
+        <p>Plays, streams and views across platforms, taken from each platform’s own statistics.</p>
+      </div>
+      <div class="kpis">
+        <div><strong>140,251</strong><span>SoundCloud plays since 2016 · 2,408 likes · 109 reposts</span></div>
+        <div><strong>48,745</strong><span>streams on digital platforms across nine tracks (distribution report)</span></div>
+        <div><strong>38.9K</strong><span>views of the music video “Как дела?” on VK Video</span></div>
+        <div><strong>33K</strong><span>views on the top Instagram video; several more at 10K–29K</span></div>
+      </div>
+      <div class="proofs">
+        <div class="col">
+          <figure class="fig"><div class="pic shot"><img src="print_assets/reach/soundcloud.jpg" alt="SoundCloud insights: 140,251 plays since 2016"></div><figcaption>SoundCloud insights, 2016 — present</figcaption></figure>
+          <figure class="fig"><div class="pic shot"><img src="print_assets/reach/vk_kak_dela.jpg" alt="808RUS — Как дела? on VK Video, 38.9K views"></div><figcaption>808RUS — “Как дела?”, VK Video</figcaption></figure>
+        </div>
+        <figure class="fig"><div class="pic shot"><img src="print_assets/reach/instagram_1.jpg" alt="Instagram dashboard, most viewed content"></div><figcaption>Instagram, most viewed, 2 years</figcaption></figure>
+        <figure class="fig"><div class="pic shot"><img src="print_assets/reach/instagram_2.jpg" alt="Instagram dashboard, continued"></div><figcaption>Instagram, continued</figcaption></figure>
+        <div class="qcol">
+          <figure class="qr sm"><img src="print_assets/qr/soundcloud.svg" alt=""><figcaption style="margin:0;font:inherit"><b>SoundCloud</b><span>soundcloud.com/<br>kersed808</span></figcaption></figure>
+          <figure class="qr sm"><img src="print_assets/qr/vk_kak_dela.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Как дела?</b><span>VK Video</span></figcaption></figure>
+          <figure class="qr sm"><img src="print_assets/qr/instagram.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Instagram</b><span>@nikitakersed</span></figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ===================== STREAMS ===================== -->
   <section class="sheet streams">
-    <div class="runner"><span>Music</span><span>4</span></div>
+    <div class="runner"><span>Music</span><span>5</span></div>
     <div class="body page-grid">
       <div class="head">
         <div><span class="eyebrow">KЁRSED · streaming</span><h2>Streams</h2></div>
@@ -492,7 +537,7 @@
 
   <!-- ===================== 4 BACKGROUND MUSIC ===================== -->
   <section class="sheet bgm">
-    <div class="runner"><span>Music</span><span>5</span></div>
+    <div class="runner"><span>Music</span><span>6</span></div>
     <div class="body page-grid">
       <div class="head">
         <div><span class="eyebrow">03 · Soundtracks</span><h2>Background music</h2></div>
@@ -532,7 +577,7 @@
 
   <!-- ===================== 5 VIDEO ===================== -->
   <section class="sheet video">
-    <div class="runner"><span>Video production</span><span>6</span></div>
+    <div class="runner"><span>Video production</span><span>7</span></div>
     <div class="body page-grid">
       <div class="head">
         <div><span class="eyebrow">04 — 05 · Music videos · 2025</span><h2>Video production</h2></div>
@@ -559,7 +604,7 @@
 
   <!-- ===================== 6 DESIGNS ===================== -->
   <section class="sheet designs">
-    <div class="runner"><span>Artworks</span><span>7</span></div>
+    <div class="runner"><span>Artworks</span><span>8</span></div>
     <div class="body page-grid">
       <div class="head">
         <div><span class="eyebrow">06 · Painting & drawing</span><h2>Designs and paintings</h2></div>
@@ -574,7 +619,7 @@
 
   <!-- ===================== 7 COVERS ===================== -->
   <section class="sheet covers">
-    <div class="runner"><span>Artworks</span><span>8</span></div>
+    <div class="runner"><span>Artworks</span><span>9</span></div>
     <div class="body page-grid">
       <div class="head">
         <div><span class="eyebrow">07 · Cover art</span><h2>Covers</h2></div>
@@ -596,7 +641,7 @@
 
   <!-- ===================== 8 GRABBER ===================== -->
   <section class="sheet grabber">
-    <div class="runner"><span>Illustration & writing</span><span>9</span></div>
+    <div class="runner"><span>Illustration & writing</span><span>10</span></div>
     <div class="body page-grid">
       <div class="head">
         <div><span class="eyebrow">08 · Grabber Academy · 2022</span><h2>Grabber</h2></div>
@@ -622,7 +667,7 @@
 
   <!-- ===================== 9 KE ===================== -->
   <section class="sheet ke">
-    <div class="runner"><span>Fashion</span><span>10</span></div>
+    <div class="runner"><span>Fashion</span><span>11</span></div>
     <div class="body page-grid">
       <div class="head">
         <div><span class="eyebrow">09 · Clothing concept</span><h2>KЁ</h2></div>
@@ -643,7 +688,7 @@
 
   <!-- ===================== 10 CONTACT ===================== -->
   <section class="sheet contact">
-    <div class="runner"><span>Contact</span><span>11</span></div>
+    <div class="runner"><span>Contact</span><span>12</span></div>
     <div class="body">
       <div style="align-self:end">
         <span class="eyebrow">Nikita Sokolov · Tbilisi, Georgia</span>
@@ -656,6 +701,7 @@
           <figure class="qr lg"><img src="print_assets/qr/instagram.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Instagram</b><span>@nikitakersed</span></figcaption></figure>
           <figure class="qr lg"><img src="print_assets/qr/tg_channel.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Telegram channel</b><span>t.me/kersedboi</span></figcaption></figure>
           <figure class="qr lg"><img src="print_assets/qr/telegram.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Telegram</b><span>t.me/nikitakersed</span></figcaption></figure>
+          <figure class="qr lg"><img src="print_assets/qr/soundcloud.svg" alt=""><figcaption style="margin:0;font:inherit"><b>SoundCloud</b><span>soundcloud.com/kersed808</span></figcaption></figure>
           <figure class="qr lg"><img src="print_assets/qr/voices_archive.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Voices Archive</b><span>artist profile<br>voicesarchive.net/nikita-kerst</span></figcaption></figure>
         </div>
         <p class="fine">Print edition of the web portfolio. Videos are shown as single stills; scan the codes to watch and listen.</p>
