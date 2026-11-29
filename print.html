@@ -198,6 +198,11 @@
     .verdicts b { display: block; margin-bottom: .6mm; font-weight: 600; color: var(--ink); }
     .verdicts .ok b { color: var(--green); }
     .verdicts .no b { color: var(--red); }
+    .role { padding: 3.4mm 4mm; background: var(--tint); border-left: 1mm solid var(--accent); }
+    .role p { color: var(--soft); font-size: 7.8pt; line-height: 1.45; }
+    .work { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8mm 6mm; }
+    .work li { color: var(--soft); font-size: 7.4pt; line-height: 1.4; }
+    .work b { color: var(--ink); font-weight: 600; }
     .bring { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; padding-top: 3mm; border-top: .25mm solid var(--rule); }
     .bring div { color: var(--soft); font-size: 7.2pt; line-height: 1.4; }
     .bring b { display: block; margin-bottom: .6mm; font-family: var(--serif); font-size: 11pt; font-weight: 600; color: var(--ink); }
@@ -215,6 +220,9 @@
 
     /* soundtracks */
     .bgm .gal { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 2.4mm; height: 86mm; }
+    .bgm .two { grid-template-columns: 1fr 1fr 62mm; gap: 8mm; }
+    .bgm .ad { align-self: stretch; align-content: end; padding: 6mm; background: var(--tint); }
+    .bgm .ad .qr { margin-top: 2mm; }
 
     /* video */
     .video .still { height: 72mm; }
@@ -296,7 +304,7 @@
           <div>
             <span class="eyebrow">Current position · January 2026 — present</span>
             <h3 style="margin-top:1mm">Tablature moderator & editor, Songsterr</h3>
-            <p>Reviewing and correcting guitar, bass and drum tabs on one of the largest interactive tablature libraries, checking every note and rhythm by ear against the original recording.</p>
+            <p>Professional transcription, music structure analysis, instrumentation and editing of community contributions on one of the largest interactive tablature libraries. Training and evaluating AI models on music data.</p>
           </div>
           <figure class="qr sm"><img src="print_assets/qr/songsterr.svg" alt=""></figure>
         </div>
@@ -306,8 +314,7 @@
             <span class="eyebrow" style="margin-bottom:2mm">Experience</span>
             <ul class="cv-list">
               <li class="hl"><b>Songsterr — tablature moderator</b><small>Jan 2026 — present</small></li>
-              <li><b>Demax</b><small>Jan 2026 — present</small></li>
-              <li><b>DeFrens</b><small>2024 — present</small></li>
+              <li><b>DeFrens</b><small>2024 — 2026</small></li>
               <li><b>Grabber — writer, illustrator</b><small>2021 — 2023</small></li>
               <li><b>whatsonthestar</b><small>2022</small></li>
               <li><b>808RUS → KЁRSED — music project</b><small>2019 — present</small></li>
@@ -327,6 +334,7 @@
           <figure class="qr"><img src="print_assets/qr/instagram.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Instagram</b><span>@nikitakersed</span></figcaption></figure>
           <figure class="qr"><img src="print_assets/qr/tg_channel.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Telegram channel</b><span>t.me/kersedboi</span></figcaption></figure>
           <figure class="qr"><img src="print_assets/qr/telegram.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Telegram</b><span>t.me/nikitakersed</span></figcaption></figure>
+          <figure class="qr"><img src="print_assets/qr/voices_archive.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Voices Archive</b><span>artist profile</span></figcaption></figure>
         </div>
       </div>
     </div>
@@ -368,8 +376,23 @@
       </div>
 
       <div class="col">
+        <div class="role">
+          <span class="eyebrow" style="margin-bottom:1.6mm">The position</span>
+          <p>Tablature editor is a position of high responsibility: musicians around the world learn songs from these tabs, so a single mistake reaches everyone who plays along. The role demands extensive performing, editorial and musical experience, an exceptionally trained ear and full command of music theory. Only performers and theorists who have proven their professionalism are admitted. I am one of the theorists on the team, with a broad production background; that experience is what earned me the position.</p>
+        </div>
+
         <div>
-          <span class="eyebrow" style="margin-bottom:2mm">Reviewing a revision: before / after</span>
+          <span class="eyebrow" style="margin-bottom:2mm">My work</span>
+          <ul class="work">
+            <li><b>Transcription.</b> Professional transcription of music by ear, note for note, for guitar, bass and drums.</li>
+            <li><b>Structure analysis.</b> Form, harmony, meter and tempo changes of every song.</li>
+            <li><b>Instrumentation.</b> Every part assigned to the right instrument and track, as in the arrangement.</li>
+            <li><b>Editing contributions.</b> Reviewing, correcting and approving user revisions.</li>
+            <li><b>AI models.</b> Working with AI models: evaluating their output and training them on musically correct data.</li>
+          </ul>
+        </div>
+
+        <div>
           <div class="diff">
             <figure class="before"><span class="tag">Before · submitted</span><div class="tabfig"><img src="print_assets/tab_before.svg" alt="Submitted measure with errors"></div>
               <p>Beat 3: fret 4 on the A string, but the recording plays fret 2. Beat 4: written as one quarter note, but there are two eighth notes, so a note is missing.</p></figure>
@@ -379,8 +402,7 @@
         </div>
 
         <div>
-          <span class="eyebrow" style="margin-bottom:2mm">The decision</span>
-          <p style="color:var(--soft);margin-bottom:2.4mm">Each revision comes with its author’s comment and a side-by-side diff of the changed bars. After listening through, I choose one of three outcomes.</p>
+          <span class="eyebrow" style="margin-bottom:2mm">The decision on each revision</span>
           <div class="verdicts">
             <div class="ok"><b>Approve</b>The revision is accurate and becomes the version every user sees and plays along with.</div>
             <div><b>Keep as alternative</b>A valid reading of the part, but not better than the current main version.</div>
@@ -388,14 +410,6 @@
           </div>
         </div>
 
-        <div>
-          <span class="eyebrow" style="margin-bottom:2mm">What I bring to the work</span>
-          <div class="bring">
-            <div><b>Ear & theory</b>Music theory specialist (Mussorgsky College): ear training, rhythmic dictation, harmony and form analysis.</div>
-            <div><b>Composition</b>Years of writing and producing music: hearing every layer of an arrangement and how the parts fit.</div>
-            <div><b>Artistry</b>Experience as a performing artist: notation that stays true to how the music is actually played.</div>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -454,7 +468,7 @@
     <div class="body page-grid">
       <div class="head">
         <div><span class="eyebrow">03 · Soundtracks</span><h2>Background music</h2></div>
-        <p>Original music for live events: a fashion show first, then a large-scale cryo performance.</p>
+        <p>Original music for a fashion show, a large-scale cryo performance and an advertisement.</p>
       </div>
       <div class="two">
         <div class="text">
@@ -478,6 +492,12 @@
           <h3>Artnauka</h3>
           <p>Original background music for a large-scale cryo performance built around cold, fog, choreography and physical movement.</p>
         </div>
+        <div class="text ad">
+          <span class="meta-line">Snake Swan Store · advertising</span>
+          <h3>Snake Swan Store</h3>
+          <p>Music for a Snake Swan Store advertisement: an original track written and produced to carry the ad’s mood and pacing.</p>
+          <figure class="qr"><img src="print_assets/qr/snake_swan.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Watch the ad</b><span>Instagram</span></figcaption></figure>
+        </div>
       </div>
     </div>
   </section>
@@ -496,7 +516,7 @@
           <span class="meta-line">BLE$K — АЛ******АМ · director & art director</span>
           <h3>BLE$K</h3>
           <p>Director and art director of the music video. I built the visual system around rough night footage, masked characters, wardrobe references, promo rollout and hand-made prop logic, and handled props and on-set execution.</p>
-          <figure class="qr sm"><img src="print_assets/qr/blesk.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Watch the video</b><span>YouTube</span></figcaption></figure>
+          <figure class="qr sm"><img src="print_assets/qr/blesk.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Watch the video</b><span>Instagram</span></figcaption></figure>
         </div>
         <div class="text">
           <figure class="fig"><div class="pic still"><img src="print_assets/stills/gifs_moi_mir/02_sun_rooftop_sway.jpg" alt="Saule music video still"></div><figcaption>Still from the music video</figcaption></figure>
@@ -608,6 +628,7 @@
           <figure class="qr lg"><img src="print_assets/qr/instagram.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Instagram</b><span>@nikitakersed</span></figcaption></figure>
           <figure class="qr lg"><img src="print_assets/qr/tg_channel.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Telegram channel</b><span>t.me/kersedboi</span></figcaption></figure>
           <figure class="qr lg"><img src="print_assets/qr/telegram.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Telegram</b><span>t.me/nikitakersed</span></figcaption></figure>
+          <figure class="qr lg"><img src="print_assets/qr/voices_archive.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Voices Archive</b><span>artist profile<br>voicesarchive.net/nikita-kerst</span></figcaption></figure>
         </div>
         <p class="fine">Print edition of the web portfolio. Videos are shown as single stills; scan the codes to watch and listen.</p>
       </div>
