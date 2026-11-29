@@ -4,54 +4,58 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nikita Sokolov / Portfolio / Print</title>
-  <meta name="description" content="Print version of the portfolio of Nikita Sokolov: A4 landscape, links as QR codes.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070707'/%3E%3Cpath d='M6 7h20v4H6zM6 14h12v4H6zM6 21h20v4H6z' fill='%23b9c875'/%3E%3C/svg%3E">
+  <meta name="description" content="Print edition of the portfolio of Nikita Sokolov: A4 landscape, links as QR codes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     @page { size: A4 landscape; margin: 0; }
 
     :root {
-      --bg: #070807;
-      --paper: #f1efe4;
-      --paper-soft: #d8d1b8;
-      --ink: #080807;
-      --muted: #6f6a5d;
-      --green: #b9c875;
-      --gold: #c5aa61;
-      --shadow: 1.6mm 1.6mm 0 #000;
-      --mono: "Courier New", "IBM Plex Mono", "Lucida Console", monospace;
-      --sans: Arial, Helvetica, sans-serif;
-      --pad: 11mm;
-      --gap: 4.5mm;
-      --gap-s: 2.6mm;
+      --paper: #fbfaf6;
+      --ink: #1f1f1d;
+      --soft: #4a4945;
+      --muted: #8a877f;
+      --rule: #dcd8cf;
+      --tint: #f2efe7;
+      --accent: #2d4256;
+      --red: #c94a3f;
+      --green: #3f8a4e;
+      --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --sans: Inter, "Helvetica Neue", Arial, sans-serif;
+      --pad-x: 16mm;
+      --pad-y: 13mm;
+      --gap: 7mm;
     }
 
     * { box-sizing: border-box; }
 
     html, body {
       margin: 0;
-      background: var(--bg);
+      background: #e9e6df;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
 
     body {
-      color: var(--ink);
-      font-family: var(--mono);
-      font-size: 8.6pt;
-      line-height: 1.38;
       padding: 10mm 0;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 8.4pt;
+      line-height: 1.5;
     }
 
-    img { display: block; width: 100%; height: 100%; object-fit: cover; background: #111; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
     figure { margin: 0; }
     p { margin: 0; }
-    ul { margin: 0; padding: 0; list-style: none; }
+    ul, ol { margin: 0; padding: 0; list-style: none; }
 
-    h1, h2, h3 {
+    h1, h2, h3, h4 {
       margin: 0;
-      font-family: var(--sans);
-      text-transform: uppercase;
+      font-family: var(--serif);
+      font-weight: 500;
       letter-spacing: 0;
+      color: var(--ink);
     }
 
     /* ---------- sheet ---------- */
@@ -60,15 +64,10 @@
       width: 297mm;
       height: 210mm;
       margin: 0 auto 10mm;
-      padding: var(--pad);
-      padding-top: 19mm;
+      padding: calc(var(--pad-y) + 9mm) var(--pad-x) var(--pad-y);
       overflow: hidden;
-      background:
-        linear-gradient(rgba(0,0,0,.045) .25mm, transparent .25mm),
-        linear-gradient(90deg, rgba(0,0,0,.045) .25mm, transparent .25mm),
-        var(--paper);
-      background-size: 6mm 6mm, 6mm 6mm, auto;
-      box-shadow: 0 0 0 .3mm #000, 3mm 3mm 0 rgba(185,200,117,.25);
+      background: var(--paper);
+      box-shadow: 0 1mm 4mm rgba(0,0,0,.12);
       break-after: page;
       page-break-after: always;
       display: flex;
@@ -79,311 +78,189 @@
 
     .runner {
       position: absolute;
-      top: var(--pad);
-      left: var(--pad);
-      right: var(--pad);
+      top: var(--pad-y);
+      left: var(--pad-x);
+      right: var(--pad-x);
       display: flex;
       justify-content: space-between;
-      gap: 4mm;
-      height: 5.4mm;
-      align-items: center;
-      padding: 0 2.4mm;
-      color: var(--green);
-      background: #000;
+      padding-bottom: 2mm;
+      border-bottom: .25mm solid var(--rule);
+      color: var(--muted);
       font-size: 6.8pt;
-      font-weight: 700;
+      letter-spacing: .14em;
       text-transform: uppercase;
     }
 
-    .runner span:last-child { color: var(--paper-soft); }
+    .body { flex: 1; min-height: 0; display: grid; gap: var(--gap); }
 
-    .body {
-      flex: 1;
-      min-height: 0;
-      display: grid;
-      gap: var(--gap);
-    }
-
-    /* ---------- building blocks ---------- */
-    .box {
-      border: .3mm solid #000;
-      background: var(--paper);
-      box-shadow: var(--shadow);
-      min-width: 0;
-      min-height: 0;
-    }
-
-    .bar {
-      display: flex;
-      justify-content: space-between;
-      gap: 3mm;
-      padding: 1.6mm 2.4mm;
-      color: var(--green);
-      background: #000;
-      font-size: 6.8pt;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-
-    .inner { display: grid; gap: var(--gap-s); padding: 3.6mm; align-content: start; }
-
-    h3 { font-size: 17pt; line-height: .95; }
-
-    .label {
+    /* ---------- type ---------- */
+    .eyebrow {
       display: block;
-      font-size: 6.6pt;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .02em;
-    }
-
-    .cell {
-      padding: 2.6mm;
-      border: .3mm solid #000;
-      background: rgba(255,255,255,.5);
-      font-size: 7.6pt;
-      line-height: 1.3;
-    }
-
-    .cell .label { margin-bottom: 1.2mm; }
-
-    .num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 17mm;
-      height: 12mm;
-      padding: 0 2.4mm;
-      background: var(--gold);
-      border: .3mm solid #000;
-      box-shadow: 1.1mm 1.1mm 0 #000;
-      font-size: 20pt;
-      font-weight: 700;
-      line-height: 1;
-    }
-
-    .head {
-      display: grid;
-      grid-template-columns: auto 1fr 88mm;
-      gap: var(--gap);
-      align-items: end;
-    }
-
-    .head h2 { font-size: 40pt; line-height: .86; }
-    .head p { color: #2b2a22; font-size: 8pt; }
-
-    .lockup { display: flex; align-items: center; gap: 3mm; min-width: 0; }
-    .lockup img { width: 15mm; height: 15mm; object-fit: contain; background: transparent; filter: drop-shadow(.8mm .8mm 0 #000); }
-    .lockup img.boxed { background: var(--paper); border: .3mm solid #000; padding: .8mm; filter: none; box-shadow: .8mm .8mm 0 #000; }
-
-    .shot { overflow: hidden; border: .3mm solid #000; background: #050505; box-shadow: 1.1mm 1.1mm 0 #000; min-height: 0; }
-    .shot.paper img { background: #f7f6f0; object-fit: contain; }
-    .shot.contain img { object-fit: contain; }
-
-    .card { display: grid; grid-template-rows: 1fr auto; overflow: hidden; border: .3mm solid #000; background: var(--paper); box-shadow: 1.1mm 1.1mm 0 #000; min-height: 0; }
-    .card img { min-height: 0; object-fit: contain; background: #f7f6f0; }
-    .card figcaption {
-      padding: 1.4mm 2mm;
-      background: var(--paper-soft);
-      border-top: .3mm solid #000;
-      font-size: 6.2pt;
-      font-weight: 700;
-      line-height: 1.22;
+      color: var(--accent);
+      font-size: 6.8pt;
+      font-weight: 600;
+      letter-spacing: .16em;
       text-transform: uppercase;
     }
 
-    .stat { display: grid; gap: .6mm; padding: 2.6mm; background: var(--gold); border: .3mm solid #000; box-shadow: 1.1mm 1.1mm 0 #000; text-transform: uppercase; }
-    .stat strong { font-family: var(--sans); font-size: 30pt; line-height: .85; }
-    .stat span { font-size: 6.8pt; font-weight: 700; }
+    .head { display: grid; grid-template-columns: 1fr 92mm; gap: var(--gap); align-items: end; padding-bottom: 4mm; border-bottom: .25mm solid var(--rule); }
+    .head h2 { font-size: 34pt; line-height: 1; margin-top: 1.5mm; }
+    .head p { color: var(--soft); font-size: 8.4pt; }
 
-    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap-s); }
+    h3 { font-size: 17pt; line-height: 1.1; }
+    h4 { font-size: 12.5pt; line-height: 1.15; font-weight: 600; }
+
+    .text { display: grid; gap: 2.6mm; align-content: start; color: var(--soft); }
+    .text h3, .text h4 { color: var(--ink); }
+
+    .meta-line { color: var(--muted); font-size: 7pt; letter-spacing: .08em; text-transform: uppercase; }
+
+    figcaption {
+      margin-top: 1.8mm;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 9pt;
+      font-style: italic;
+      line-height: 1.25;
+    }
+
+    .stat { display: flex; align-items: baseline; gap: 2.4mm; }
+    .stat strong { font-family: var(--serif); font-size: 26pt; font-weight: 500; line-height: 1; color: var(--accent); }
+    .stat span { color: var(--soft); font-size: 7.4pt; }
+    .stats { display: flex; gap: 9mm; padding: 3mm 0; border-top: .25mm solid var(--rule); border-bottom: .25mm solid var(--rule); }
+
+    .pic { min-height: 0; overflow: hidden; background: var(--tint); }
+    .pic.contain img { object-fit: contain; }
+    .fig { display: grid; grid-template-rows: 1fr auto; min-height: 0; }
 
     /* ---------- QR ---------- */
-    .qrs { display: flex; flex-wrap: wrap; gap: 3mm; }
+    .qrs { display: flex; flex-wrap: wrap; gap: 5mm; }
+    .qr { display: flex; align-items: center; gap: 2.6mm; }
+    .qr img { width: 17mm; height: 17mm; object-fit: contain; }
+    .qr b { display: block; font-size: 7.2pt; font-weight: 600; color: var(--ink); }
+    .qr span { display: block; color: var(--muted); font-size: 6.4pt; line-height: 1.3; }
+    .qr.sm img { width: 14mm; height: 14mm; }
+    .qr.lg img { width: 23mm; height: 23mm; }
 
-    .qr {
+    /* ---------- 01 cover ---------- */
+    .cover .body { grid-template-columns: 84mm 1fr; gap: 11mm; }
+    .cover .photo { overflow: hidden; }
+    .cover .photo img { object-position: center top; filter: grayscale(1) contrast(1.02); }
+    .cover .right { display: grid; grid-template-rows: auto auto 1fr auto; gap: 5mm; min-height: 0; }
+    .cover h1 { font-size: 50pt; line-height: .95; }
+    .cover .lead { font-family: var(--serif); font-size: 13.5pt; line-height: 1.3; color: var(--soft); max-width: 150mm; }
+    .current {
       display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 2.2mm;
+      grid-template-columns: 1fr auto;
+      gap: 5mm;
       align-items: center;
-      padding: 1.8mm;
-      background: #fff;
-      border: .3mm solid #000;
-      box-shadow: .9mm .9mm 0 #000;
-      min-width: 0;
+      padding: 4mm 5mm;
+      background: var(--tint);
+      border-left: 1mm solid var(--accent);
     }
+    .current h3 { font-size: 18pt; }
+    .current p { color: var(--soft); margin-top: 1mm; }
+    .cv { display: grid; grid-template-columns: 1.15fr 1fr; gap: 9mm; align-content: start; }
+    .cv-list li { display: flex; justify-content: space-between; gap: 4mm; padding: 1.7mm 0; border-bottom: .25mm solid var(--rule); }
+    .cv-list li:first-child { border-top: .25mm solid var(--rule); }
+    .cv-list b { font-weight: 600; }
+    .cv-list small { color: var(--muted); font-size: 7.2pt; white-space: nowrap; }
+    .cv-list .hl b { color: var(--accent); }
+    .edu li { padding: 1.7mm 0; border-bottom: .25mm solid var(--rule); color: var(--soft); }
+    .edu li:first-child { border-top: .25mm solid var(--rule); }
+    .edu b { display: block; color: var(--ink); font-weight: 600; }
+    .cover .qrs { padding-top: 3.5mm; border-top: .25mm solid var(--rule); justify-content: space-between; flex-wrap: nowrap; gap: 3mm; }
+    .cover .qr img { width: 15mm; height: 15mm; }
 
-    .qr img { width: 19mm; height: 19mm; object-fit: contain; background: #fff; }
-    .qr b { display: block; font-size: 7pt; text-transform: uppercase; line-height: 1.15; }
-    .qr span { display: block; margin-top: .8mm; color: var(--muted); font-size: 5.8pt; line-height: 1.2; overflow-wrap: anywhere; }
-    .qr.lg img { width: 24mm; height: 24mm; }
-    .qr.sm img { width: 16mm; height: 16mm; }
-    .qr.dark { background: #000; color: var(--paper); }
-    .qr.dark img { background: #fff; padding: 1mm; }
-    .qr.dark span { color: var(--paper-soft); }
+    /* ---------- 02 tab editing ---------- */
+    .tabs .body { grid-template-columns: 1fr 1fr; gap: 10mm; }
+    .tabs .col { display: grid; gap: 4.2mm; align-content: start; }
+    .tabs h2 { font-size: 30pt; line-height: 1; margin-top: 1.5mm; }
+    .tabs .intro { color: var(--soft); font-size: 8.6pt; }
+    .tabfig { border: .25mm solid var(--rule); background: #fff; }
+    .tabfig img { height: auto; }
+    .legend { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.4mm; font-size: 6.9pt; color: var(--soft); line-height: 1.35; }
+    .legend b { display: block; color: var(--ink); font-weight: 600; }
+    .checks { counter-reset: c; display: grid; grid-template-columns: 1fr 1fr; gap: 2.2mm 6mm; }
+    .checks li { counter-increment: c; position: relative; padding-left: 6mm; color: var(--soft); font-size: 7.6pt; line-height: 1.42; }
+    .checks li::before { content: counter(c, decimal-leading-zero); position: absolute; left: 0; top: 0; color: var(--accent); font-weight: 600; font-size: 7pt; }
+    .checks b { color: var(--ink); font-weight: 600; }
+    .diff { display: grid; grid-template-columns: 1fr; gap: 3mm; }
+    .diff figure { display: grid; grid-template-columns: 78mm 1fr; gap: 0 4mm; align-items: start; }
+    .diff .tag { grid-column: 1 / -1; }
+    .diff p { margin-top: 0 !important; }
+    .diff .tag { display: inline-block; margin-bottom: 1.4mm; font-size: 6.6pt; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+    .diff .before .tag { color: var(--red); }
+    .diff .after .tag { color: var(--green); }
+    .diff p { margin-top: 1.4mm; color: var(--soft); font-size: 7pt; line-height: 1.35; }
+    .verdicts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+    .verdicts div { padding: 2.6mm 3mm; background: var(--tint); font-size: 7.2pt; color: var(--soft); line-height: 1.38; }
+    .verdicts b { display: block; margin-bottom: .6mm; font-weight: 600; color: var(--ink); }
+    .verdicts .ok b { color: var(--green); }
+    .verdicts .no b { color: var(--red); }
+    .bring { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; padding-top: 3mm; border-top: .25mm solid var(--rule); }
+    .bring div { color: var(--soft); font-size: 7.2pt; line-height: 1.4; }
+    .bring b { display: block; margin-bottom: .6mm; font-family: var(--serif); font-size: 11pt; font-weight: 600; color: var(--ink); }
 
-    .scan {
-      font-size: 6.4pt;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
+    /* ---------- generic two-up layouts ---------- */
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; min-height: 0; }
+    .page-grid { display: grid; grid-template-rows: auto 1fr; gap: 6mm; min-height: 0; }
 
-    /* ---------- 00 cover ---------- */
-    .cover .body { grid-template-columns: 92mm 1fr; }
-    .cover .photo { box-shadow: var(--shadow); border: .3mm solid #000; overflow: hidden; }
-    .cover .photo img { object-position: center top; filter: grayscale(.14) contrast(1.05); }
-    .cover .copy { display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 4mm; padding: 5mm; }
-    .cover h1 { font-size: 62pt; line-height: .86; }
-    .meta { display: flex; flex-wrap: wrap; gap: 2mm; }
-    .meta span { padding: 1.2mm 2.2mm; border: .3mm solid #000; background: rgba(255,255,255,.5); font-size: 7.4pt; font-weight: 700; text-transform: uppercase; }
-    .lead { font-size: 10.5pt; font-weight: 700; line-height: 1.35; max-width: 150mm; }
-    .disciplines { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap-s); align-content: start; }
-    .cover .qrs { gap: 2.4mm; }
-    .cover .qr { flex: 1 1 0; }
+    /* music */
+    .music .block { display: grid; grid-template-columns: 34mm 1fr; gap: 5mm; align-content: start; }
+    .music .logo { width: 34mm; height: 34mm; background: var(--tint); padding: 3mm; }
+    .music .logo img { object-fit: contain; }
+    .music .merch { height: 52mm; margin-top: 2mm; }
+    .tracklist { display: grid; grid-template-columns: 1fr 1fr; gap: 3.4mm 5mm; }
 
-    /* ---------- 00 profile / songsterr ---------- */
-    .profile .body { grid-template-columns: 1.25fr 1fr; }
-    .songsterr { font-size: 9.8pt; line-height: 1.42; }
-    .songsterr .inner { gap: 4.4mm; padding: 5mm; }
-    .songsterr h3 { font-size: 30pt; }
-    .songsterr .cell { font-size: 8.4pt; }
-    .songsterr .label { font-size: 7.4pt; }
-    .profile .side .cell { font-size: 8.4pt; }
-    .profile .xp div { font-size: 8.2pt; padding: 3mm; }
-    .tabpair { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
-    .tabdemo pre {
-      margin: 1.2mm 0 0;
-      padding: 2.2mm;
-      background: #fff;
-      border: .3mm solid #000;
-      font-family: var(--mono);
-      font-size: 7.6pt;
-      line-height: 1.25;
-      font-weight: 700;
-    }
-    .tabdemo i { font-style: normal; color: #b0352a; text-decoration: line-through; }
-    .tabdemo mark { background: var(--green); color: #000; padding: 0; }
-    .tabdemo .small { font-size: 7.6pt; color: #2b2a22; }
-    .tag { display: inline-block; padding: .9mm 2mm; background: var(--gold); border: .3mm solid #000; font-size: 6.8pt; font-weight: 700; text-transform: uppercase; }
-    .what {
-      padding: 3mm;
-      background: var(--paper-soft);
-      border: .3mm solid #000;
-    }
-    .what h4 { margin: 0 0 1.6mm; font-family: var(--sans); font-size: 11pt; text-transform: uppercase; }
-    .ticks { display: grid; gap: 1.3mm; }
-    .ticks li { position: relative; padding-left: 4.2mm; }
-    .ticks li::before { content: "■"; position: absolute; left: 0; top: 0; font-size: 6pt; line-height: 2; }
-    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap-s); }
-    .skills .cell { background: #fff; }
-    .side { display: grid; gap: var(--gap); align-content: start; }
-    .xp { display: grid; grid-template-columns: 1fr 1fr; border-top: .3mm solid #000; border-left: .3mm solid #000; }
-    .xp div { display: flex; justify-content: space-between; align-items: baseline; gap: 2mm; padding: 2.2mm 2.4mm; border-right: .3mm solid #000; border-bottom: .3mm solid #000; font-size: 7.4pt; }
-    .xp strong { text-transform: uppercase; }
-    .xp span { color: var(--muted); font-size: 6.4pt; font-weight: 700; white-space: nowrap; }
-    .xp .now { grid-column: 1 / -1; background: var(--gold); }
-    .xp .now span { color: #000; }
+    /* soundtracks */
+    .bgm .gal { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 2.4mm; height: 86mm; }
 
-    /* ---------- 01 808rus ---------- */
-    .rus .body { grid-template-rows: auto 1fr; }
-    .rus .grid { display: grid; grid-template-columns: 96mm 1fr 70mm; gap: var(--gap); min-height: 0; }
-    .rus .col { display: grid; gap: var(--gap); grid-template-rows: 1fr auto; min-height: 0; }
-    .rus .note { padding: 3mm; background: var(--paper-soft); border: .3mm solid #000; box-shadow: 1.1mm 1.1mm 0 #000; }
-    .rus .note h3 { font-size: 14pt; margin-bottom: 1.4mm; }
+    /* video */
+    .video .still { height: 72mm; }
 
-    /* ---------- 02 shelter ---------- */
-    .shelter .body { grid-template-rows: auto 1fr; }
-    .shelter .grid { display: grid; grid-template-columns: 112mm 1fr; gap: var(--gap); min-height: 0; }
-    .shelter .qrs { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm; }
+    /* designs */
+    .designs .two { grid-template-columns: .82fr 1.18fr; }
+    .designs .pic { height: 118mm; background: none; }
 
-    /* ---------- 03 soundtracks ---------- */
-    .bgm .body { grid-template-rows: auto 1fr; }
-    .bgm .grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); min-height: 0; }
-    .bgm .box { display: grid; grid-template-rows: auto 1fr auto; }
-    .gallery { display: grid; grid-template-columns: 1.15fr .85fr; grid-template-rows: 1fr 1fr; gap: var(--gap-s); padding: var(--gap-s); border-bottom: .3mm solid #000; min-height: 0; }
-    .gallery img { border: .3mm solid #000; min-height: 0; }
-    .gallery img:first-child { grid-row: span 2; }
-    .bgm .inner { grid-template-columns: 1fr auto; align-items: end; }
+    /* covers */
+    .covers .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5mm 6mm; align-content: center; }
+    .covers .grid img { aspect-ratio: 1; height: auto; object-fit: contain; background: var(--tint); }
+    .covers figcaption { font-size: 8pt; }
 
-    /* ---------- 04 blesk / 05 saule ---------- */
-    .video .body { grid-template-rows: auto 1fr; }
-    .video .grid { display: grid; grid-template-columns: 78mm 1fr; gap: var(--gap); min-height: 0; }
-    .video .left { display: grid; gap: var(--gap); align-content: start; }
-    .stills { display: grid; gap: var(--gap-s); min-height: 0; }
-    .blesk .stills { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); }
-    .blesk .stills .big { grid-column: span 2; grid-row: span 2; }
-    .process { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap-s); height: 36mm; }
-    .saule .stills { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
-    .saule .stills .big { grid-column: span 2; grid-row: span 2; }
+    /* grabber */
+    .grabber .two { grid-template-columns: 80mm 1fr; }
+    .editorial { display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: 1.15fr 1fr; gap: 4mm; min-height: 0; }
+    .editorial figure { grid-column: span 2; }
+    .editorial figure.wide { grid-column: span 3; }
+    .editorial .pic { background: #fff; border: .25mm solid var(--rule); }
+    .editorial img { object-fit: contain; }
 
-    /* ---------- 06 designs ---------- */
-    .designs .body { grid-template-rows: auto 1fr; }
-    .designs .grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: var(--gap); min-height: 0; }
+    /* ke */
+    .ke .grid { display: grid; grid-template-columns: 70mm 1fr 1fr 1fr; gap: 6mm; min-height: 0; }
+    .ke .pic { background: #fff; }
+    .ke .pic img { object-fit: contain; }
 
-    /* ---------- 07 covers ---------- */
-    .covers .body { grid-template-rows: auto 1fr; }
-    .covers .grid { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: 1fr 1fr; gap: var(--gap-s) var(--gap); min-height: 0; }
-    .covers .card img { aspect-ratio: 1; height: auto; }
-    .covers .grid { grid-template-rows: auto auto; align-content: center; align-items: start; }
-    .covers .card { grid-template-rows: auto auto; }
-    .covers .card figcaption { border-top: .3mm solid #000; }
-
-    /* ---------- 08 grabber ---------- */
-    .grabber .body { grid-template-rows: auto 1fr; }
-    .grabber .grid { display: grid; grid-template-columns: 78mm 1fr; gap: var(--gap); min-height: 0; }
-    .editorial { display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: 1.15fr 1fr; gap: var(--gap-s); min-height: 0; }
-    .editorial .card { grid-column: span 2; }
-    .editorial .card.wide { grid-column: span 3; }
-    .editorial .card img { background: #fff; }
-
-    /* ---------- 09 ke ---------- */
-    .ke .body { grid-template-rows: auto 1fr; }
-    .ke .grid { display: grid; grid-template-columns: 74mm 74mm 1fr; gap: var(--gap); min-height: 0; }
-    .ke .col { display: grid; gap: var(--gap); min-height: 0; }
-    .ke .col.a { grid-template-rows: auto 1fr; }
-    .ke .col.c { grid-template-rows: 1fr 1fr; }
-    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap-s); min-height: 0; }
-    .ke .pair.refs .card img { object-fit: cover; }
-
-    /* ---------- contact ---------- */
-    .contact { background: var(--ink); color: var(--paper); }
+    /* contact */
     .contact .body { grid-template-rows: 1fr auto; }
-    .contact h2 { font-size: 92pt; line-height: .84; color: var(--paper); }
-    .contact .lead { color: var(--paper-soft); margin-top: 4mm; }
-    .contact .qrs { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); }
-    .contact .qr { color: var(--ink); }
-    .contact .runner { background: var(--green); color: #000; }
-    .contact .runner span:last-child { color: #000; }
-    .contact .fine { margin-top: 5mm; color: var(--paper-soft); font-size: 7pt; }
+    .contact h2 { font-size: 70pt; line-height: .95; }
+    .contact .lead { font-family: var(--serif); font-size: 15pt; color: var(--soft); margin-top: 4mm; }
+    .contact .qrs { justify-content: space-between; padding-top: 5mm; border-top: .25mm solid var(--rule); }
+    .contact .fine { margin-top: 5mm; color: var(--muted); font-size: 7pt; }
 
     /* ---------- screen helper ---------- */
     .printbar {
-      position: sticky;
-      top: 0;
-      z-index: 5;
-      display: flex;
-      justify-content: center;
-      gap: 4mm;
-      align-items: center;
-      margin: -10mm 0 10mm;
-      padding: 3mm;
-      color: var(--green);
-      background: rgba(0,0,0,.94);
-      border-bottom: .3mm solid var(--green);
-      font-size: 9pt;
-      font-weight: 700;
-      text-transform: uppercase;
+      position: sticky; top: 0; z-index: 5;
+      display: flex; justify-content: center; gap: 5mm; align-items: center;
+      margin: -10mm 0 10mm; padding: 3mm;
+      background: var(--paper); border-bottom: .25mm solid var(--rule);
+      font-size: 9pt; color: var(--soft);
     }
     .printbar a, .printbar button {
-      padding: 1.6mm 3mm;
-      color: #000;
-      background: var(--green);
-      border: 0;
-      font: inherit;
-      text-decoration: none;
-      cursor: pointer;
+      padding: 1.6mm 4mm; border: .25mm solid var(--accent); background: var(--accent);
+      color: #fff; font: inherit; text-decoration: none; cursor: pointer;
     }
+    .printbar a { background: none; color: var(--accent); }
 
     @media print {
       html, body { background: none; }
@@ -392,439 +269,347 @@
       .sheet { margin: 0; box-shadow: none; }
     }
 
-    @media screen and (max-width: 1150px) {
-      body { zoom: .6; }
-    }
+    @media screen and (max-width: 1150px) { body { zoom: .6; } }
   </style>
 </head>
 <body>
 
   <div class="printbar">
-    <span>Print version / A4 landscape / 12 pages</span>
+    <span>Print edition · A4 landscape · 10 pages</span>
     <button type="button" onclick="window.print()">Print / Save PDF</button>
     <a href="./">Web version</a>
   </div>
 
-  <!-- ===================== 01 COVER ===================== -->
+  <!-- ===================== 1 COVER ===================== -->
   <section class="sheet cover">
-    <div class="runner"><span>Nikita.Sokolov / Portfolio</span><span>Tbilisi / 01</span></div>
+    <div class="runner"><span>Nikita Sokolov — Portfolio</span><span>Tbilisi, Georgia · 1</span></div>
     <div class="body">
       <figure class="photo"><img src="figma_exports/hero_photo.png" alt="Nikita Sokolov portrait"></figure>
-      <div class="box copy">
-        <h1>Nikita<br>Sokolov</h1>
-        <div class="meta">
-          <span>Tbilisi, Georgia</span>
-          <span>Music / Video / Art direction / Design</span>
-        </div>
-        <p class="lead">Music composition, production, art direction, writing, illustration, digital art and clothing concepts.</p>
-        <div class="disciplines">
-          <div class="cell"><span class="label">Music</span>808RUS / KЁRSED / Internet Shelter / soundtracks / tablature moderation</div>
-          <div class="cell"><span class="label">Video</span>Direction, line production, location coordination, props and rollout</div>
-          <div class="cell"><span class="label">Visual</span>Cover art, illustration, painting, editorial image systems</div>
-          <div class="cell"><span class="label">Fashion</span>KЁ clothing concept / bandana / styling system</div>
-        </div>
+      <div class="right">
         <div>
-          <p class="scan" style="margin-bottom:2mm">Scan to open</p>
-          <div class="qrs">
-            <figure class="qr dark"><img src="print_assets/qr/site.svg" alt=""><figcaption><b>Web portfolio</b><span>nikitakersed.github.io/<br>nikita-sokolov-portfolio</span></figcaption></figure>
-            <figure class="qr"><img src="print_assets/qr/instagram.svg" alt=""><figcaption><b>Instagram</b><span>@nikitakersed</span></figcaption></figure>
-            <figure class="qr"><img src="print_assets/qr/tg_channel.svg" alt=""><figcaption><b>Telegram channel</b><span>t.me/kersedboi</span></figcaption></figure>
-            <figure class="qr"><img src="print_assets/qr/telegram.svg" alt=""><figcaption><b>Telegram</b><span>t.me/nikitakersed</span></figcaption></figure>
-          </div>
+          <span class="eyebrow">Music · Video · Art direction · Design</span>
+          <h1 style="margin-top:2mm">Nikita Sokolov</h1>
+          <p class="lead" style="margin-top:3mm">Composer, producer and art director. Music theory specialist working across music, video, illustration and clothing concepts.</p>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ===================== 02 PROFILE / SONGSTERR ===================== -->
-  <section class="sheet profile">
-    <div class="runner"><span>Nikita.Sokolov / Current work & experience</span><span>02</span></div>
-    <div class="body">
-      <article class="box songsterr">
-        <div class="bar"><span>Songsterr / current</span><span>January 2026 — present</span></div>
-        <div class="inner">
-          <span class="tag">Now</span>
-          <h3>Tablature moderator</h3>
-          <p>Songsterr is an interactive tablature platform: musicians learn songs from tabs that play back in sync with the original recording. Most tabs are written and edited by the community, so every new tab and every revision has to be checked before it goes public. That check is my job.</p>
-          <div class="what">
-            <h4>What tablature moderation is</h4>
-            <ul class="ticks">
-              <li>Listening to the original recording and comparing the tab against it, part by part, by ear.</li>
-              <li>Correcting wrong pitches, rhythms, time signatures, tempo changes and song structure.</li>
-              <li>Checking that tunings, fingerings and techniques are really playable on the instrument.</li>
-              <li>Accepting, fixing or rejecting community edits, so the catalogue stays accurate for every learner.</li>
+        <div class="current">
+          <div>
+            <span class="eyebrow">Current position · January 2026 — present</span>
+            <h3 style="margin-top:1mm">Tablature moderator & editor, Songsterr</h3>
+            <p>Reviewing and correcting guitar, bass and drum tabs on one of the largest interactive tablature libraries, checking every note and rhythm by ear against the original recording.</p>
+          </div>
+          <figure class="qr sm"><img src="print_assets/qr/songsterr.svg" alt=""></figure>
+        </div>
+
+        <div class="cv">
+          <div>
+            <span class="eyebrow" style="margin-bottom:2mm">Experience</span>
+            <ul class="cv-list">
+              <li class="hl"><b>Songsterr — tablature moderator</b><small>Jan 2026 — present</small></li>
+              <li><b>Demax</b><small>Jan 2026 — present</small></li>
+              <li><b>DeFrens</b><small>2024 — present</small></li>
+              <li><b>Grabber — writer, illustrator</b><small>2021 — 2023</small></li>
+              <li><b>whatsonthestar</b><small>2022</small></li>
+              <li><b>808RUS → KЁRSED — music project</b><small>2019 — present</small></li>
             </ul>
           </div>
-          <span class="label">What I bring to it</span>
-          <div class="skills">
-            <div class="cell"><span class="label">Music theory</span>Music theory specialist (Mussorgsky College): ear training, rhythmic dictation, harmony and form analysis.</div>
-            <div class="cell"><span class="label">Composition</span>Years of writing and producing music: hearing every layer of an arrangement and how parts lock together.</div>
-            <div class="cell"><span class="label">Artistry</span>Performing and art-directing: notation that stays true to how the music is actually played and felt.</div>
+          <div>
+            <span class="eyebrow" style="margin-bottom:2mm">Education</span>
+            <ul class="edu">
+              <li><b>Mussorgsky College of Music, 2019</b>Music theory specialist · Saint Petersburg</li>
+              <li><b>Ivanov-Radkevich College of Arts, 2014</b>Krasnoyarsk</li>
+            </ul>
           </div>
         </div>
-      </article>
 
-      <div class="side">
-        <div class="box">
-          <div class="bar"><span>Experience</span><span>2019 — 2026</span></div>
-          <div class="inner">
-            <div class="xp">
-              <div class="now"><strong>Songsterr / tab moderator</strong><span>January 2026 — present</span></div>
-              <div><strong>Demax</strong><span>Jan 2026 — present</span></div>
-              <div><strong>DeFrens</strong><span>2024 — present</span></div>
-              <div><strong>Grabber</strong><span>2021 — 2023</span></div>
-              <div><strong>whatsonthestar</strong><span>2022</span></div>
-              <div style="grid-column:1/-1"><strong>808RUS → KЁRSED</strong><span>2019 — present</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="box">
-          <div class="bar"><span>Education</span><span>2014 / 2019</span></div>
-          <div class="inner">
-            <div class="cell"><span class="label">Mussorgsky College of Music / 2019</span>Music theory specialist / Saint Petersburg</div>
-            <div class="cell"><span class="label">College of Arts named after P.I. Ivanov-Radkevich / 2014</span>Krasnoyarsk</div>
-          </div>
-        </div>
-        <div class="box tabdemo">
-          <div class="bar"><span>Example / a typical fix</span><span>guitar tab</span></div>
-          <div class="inner">
-            <div class="tabpair">
-              <div>
-                <span class="label">Submitted</span>
-<pre>e|-----------------|
-B|-----3-------3---|
-G|---0---0---<i>2</i>---0-|
-D|-<i>2</i>-----------<i>2</i>---|
-A|-----------------|
-E|-----------------|</pre>
-              </div>
-              <div>
-                <span class="label">After moderation</span>
-<pre>e|-----------------|
-B|-----3-------3---|
-G|---0---0---<mark>0</mark>---0-|
-D|-<mark>0</mark>-----------<mark>0</mark>---|
-A|-----------------|
-E|-----------------|</pre>
-              </div>
-            </div>
-            <p class="small">Wrong fret on the G string and a mis-heard bass note: both checked by ear against the recording and corrected before the tab goes live.</p>
-          </div>
-        </div>
         <div class="qrs">
-          <figure class="qr"><img src="print_assets/qr/songsterr.svg" alt=""><figcaption><b>Songsterr</b><span>songsterr.com</span></figcaption></figure>
+          <figure class="qr"><img src="print_assets/qr/site.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Web portfolio</b><span>nikitakersed.github.io/<br>nikita-sokolov-portfolio</span></figcaption></figure>
+          <figure class="qr"><img src="print_assets/qr/instagram.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Instagram</b><span>@nikitakersed</span></figcaption></figure>
+          <figure class="qr"><img src="print_assets/qr/tg_channel.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Telegram channel</b><span>t.me/kersedboi</span></figcaption></figure>
+          <figure class="qr"><img src="print_assets/qr/telegram.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Telegram</b><span>t.me/nikitakersed</span></figcaption></figure>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== 03 808RUS ===================== -->
-  <section class="sheet rus">
-    <div class="runner"><span>Music</span><span>03</span></div>
+  <!-- ===================== 2 TAB EDITING ===================== -->
+  <section class="sheet tabs">
+    <div class="runner"><span>Current work — Songsterr</span><span>2</span></div>
     <div class="body">
-      <div class="head">
-        <span class="num">01</span>
-        <div class="lockup"><img src="figma_assets/808/808rus_logo_alpha.png" alt="808RUS logo"><h2>808RUS</h2></div>
-        <p>Virtual music project founded by me. The 808 region existed as an administrative unit in an alternative universe; the project later evolved into KЁRSED after the start of the war in Ukraine.</p>
-      </div>
-      <div class="grid">
-        <article class="box">
-          <div class="bar"><span>808_REGION</span><span>2017-2022</span></div>
-          <div class="inner">
-            <h3>World-building / production</h3>
-            <p>The project grew with each release: music, covers, music videos, cartoons and live shows formed one self-contained world.</p>
-            <div class="stats">
-              <div class="stat"><strong>&gt;500K</strong><span>streams on digital platforms</span></div>
-              <div class="stat"><strong>10</strong><span>live shows in Russia</span></div>
-            </div>
-            <p>Throughout the years my sound caught attention from several big artists in the industry, including Хаски, Паша Техник, Чистая муть, New Sylveon and PopStarBills.</p>
-            <p>I also made an artistic statement in support of Sviatlana Tsikhanouskaya after the falsification of elections in Belarus in 2020.</p>
-            <div class="qrs">
-              <figure class="qr sm"><img src="print_assets/qr/apple_music.svg" alt=""><figcaption><b>Apple Music</b><span>808RUS artist page</span></figcaption></figure>
-              <figure class="qr sm"><img src="print_assets/qr/vk_live.svg" alt=""><figcaption><b>Live video</b><span>VK</span></figcaption></figure>
-            </div>
-          </div>
-        </article>
-        <div class="col">
-          <figure class="shot"><img src="print_assets/stills/gifs_808rus_live/09_mic_bw_final.jpg" alt="808RUS live video microphone closeup" style="filter:grayscale(.12) contrast(1.08)"></figure>
-          <div class="bar" style="border:.3mm solid #000"><span>Live video / VK</span><span>still</span></div>
+      <div class="col">
+        <div>
+          <span class="eyebrow">Tablature moderator & editor · Songsterr · since January 2026</span>
+          <h2>What tablature editing is</h2>
         </div>
-        <div class="col" style="grid-template-rows:auto 1fr">
-          <article class="note">
-            <h3>Как дела?</h3>
-            <p>Handmade stop-motion piece within the 808RUS world: rough, cartoonish, direct, closer to a small music-video object than a promo visual.</p>
-          </article>
-          <figure class="shot" style="align-self:start;aspect-ratio:520/356"><img src="print_assets/stills/gifs_mlwYrr/selected/13_808rus_kak_dela_title.jpg" alt="Kak Dela title sequence"></figure>
+        <p class="intro">Songsterr is an interactive library of guitar, bass and drum tabs. A tab there is a complete score: every note, its rhythm, the tempo, the tuning and each instrument of the song as a separate track, played back in sync with the original recording. The library is written by the community: any user can submit a new revision of a tab. Moderators review those revisions and decide which version musicians will actually learn from.</p>
+
+        <div>
+          <span class="eyebrow" style="margin-bottom:1.6mm">How to read a tab</span>
+          <figure class="tabfig"><img src="print_assets/tab_read.svg" alt="One measure of guitar tablature"></figure>
+          <div class="legend" style="margin-top:2mm">
+            <div><b>Six lines</b>the six strings, high e at the top, low E at the bottom</div>
+            <div><b>Numbers</b>which fret to press; 0 is an open string</div>
+            <div><b>Stems below</b>the rhythm: here, eight beamed eighth notes</div>
+            <div><b>Above the staff</b>section name, tempo, tuning, chords and techniques</div>
+          </div>
+        </div>
+
+        <div>
+          <span class="eyebrow" style="margin-bottom:2mm">What I check in every revision</span>
+          <ol class="checks">
+            <li><b>Pitch.</b> Every note against the recording, by ear: the right fret on the right string.</li>
+            <li><b>Rhythm.</b> Durations, rests, ties, triplets and syncopation, so playback lines up with the record.</li>
+            <li><b>Form.</b> Time signatures, tempo changes, repeats and section markers: intro, verse, chorus, solo.</li>
+            <li><b>Tuning & playability.</b> Correct tuning and capo; fingerings a real hand can play at tempo.</li>
+            <li><b>Technique.</b> Bends, slides, hammer-ons, palm mutes, let ring, harmonics and vibrato where they are played.</li>
+            <li><b>Tracks.</b> Guitar, bass, drums and other parts each in their own track, matching the arrangement.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="col">
+        <div>
+          <span class="eyebrow" style="margin-bottom:2mm">Reviewing a revision: before / after</span>
+          <div class="diff">
+            <figure class="before"><span class="tag">Before · submitted</span><div class="tabfig"><img src="print_assets/tab_before.svg" alt="Submitted measure with errors"></div>
+              <p>Beat 3: fret 4 on the A string, but the recording plays fret 2. Beat 4: written as one quarter note, but there are two eighth notes, so a note is missing.</p></figure>
+            <figure class="after"><span class="tag">After · corrected</span><div class="tabfig"><img src="print_assets/tab_after.svg" alt="Corrected measure"></div>
+              <p>Pitch fixed and rhythm restored to the full eighth-note figure. Playback now matches the record bar for bar.</p></figure>
+          </div>
+        </div>
+
+        <div>
+          <span class="eyebrow" style="margin-bottom:2mm">The decision</span>
+          <p style="color:var(--soft);margin-bottom:2.4mm">Each revision comes with its author’s comment and a side-by-side diff of the changed bars. After listening through, I choose one of three outcomes.</p>
+          <div class="verdicts">
+            <div class="ok"><b>Approve</b>The revision is accurate and becomes the version every user sees and plays along with.</div>
+            <div><b>Keep as alternative</b>A valid reading of the part, but not better than the current main version.</div>
+            <div class="no"><b>Decline</b>Mistakes, guesswork, unfinished work or spam: the tab stays as it was.</div>
+          </div>
+        </div>
+
+        <div>
+          <span class="eyebrow" style="margin-bottom:2mm">What I bring to the work</span>
+          <div class="bring">
+            <div><b>Ear & theory</b>Music theory specialist (Mussorgsky College): ear training, rhythmic dictation, harmony and form analysis.</div>
+            <div><b>Composition</b>Years of writing and producing music: hearing every layer of an arrangement and how the parts fit.</div>
+            <div><b>Artistry</b>Experience as a performing artist: notation that stays true to how the music is actually played.</div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== 04 INTERNET SHELTER ===================== -->
-  <section class="sheet shelter">
-    <div class="runner"><span>Music</span><span>04</span></div>
-    <div class="body">
-      <div class="head">
-        <span class="num">02</span>
-        <div class="lockup"><img class="boxed" src="figma_assets/internet/internet_02.png" alt="Internet Shelter identity mark"><h2>Internet Shelter</h2></div>
-        <p>Russian IDM collective with a visible footprint in the alternative electronic scene. I performed in several live shows in Saint Petersburg in 2018.</p>
-      </div>
-      <div class="grid">
-        <figure class="shot"><img src="figma_assets/internet/racer_merch_photo.png" alt="Internet Shelter merch at Racer Worldwide show"></figure>
-        <article class="box">
-          <div class="bar"><span>SHELTER</span><span>&gt;600K streams</span></div>
-          <div class="inner">
-            <h3>Live / production samples</h3>
-            <div class="stat"><strong>&gt;600K</strong><span>streams on digital platforms</span></div>
-            <p>Racer Worldwide included Internet Shelter merch in its 2019 fall/winter collection.</p>
-            <p class="scan">Scan to listen</p>
-            <div class="qrs">
-              <figure class="qr sm"><img src="print_assets/qr/shift.svg" alt=""><figcaption><b>Kindy King — SHIFT</b><span>YouTube</span></figcaption></figure>
-              <figure class="qr sm"><img src="print_assets/qr/rosebleed.svg" alt=""><figcaption><b>Yoah — rosebleed</b><span>SoundCloud</span></figcaption></figure>
-              <figure class="qr sm"><img src="print_assets/qr/d3.svg" alt=""><figcaption><b>internetshelter — d3</b><span>SoundCloud</span></figcaption></figure>
-              <figure class="qr sm"><img src="print_assets/qr/stabat.svg" alt=""><figcaption><b>2001s stabat mater — feeling lost</b><span>SoundCloud</span></figcaption></figure>
-              <figure class="qr sm" style="grid-column:1/-1"><img src="print_assets/qr/racer.svg" alt=""><figcaption><b>Racer Worldwide × Internet Shelter</b><span>FW 2019 collection, press</span></figcaption></figure>
-            </div>
+  <!-- ===================== 3 MUSIC ===================== -->
+  <section class="sheet music">
+    <div class="runner"><span>Music</span><span>3</span></div>
+    <div class="body two">
+      <div class="block">
+        <div class="logo"><img src="figma_assets/808/808rus_logo_alpha.png" alt="808RUS logo"></div>
+        <div class="text">
+          <span class="eyebrow">01 · Music project · 2017 — 2022</span>
+          <h2 style="font-size:30pt;line-height:1">808RUS</h2>
+          <p>Virtual music project founded by me. The 808 region existed as an administrative unit in an alternative universe; the project later evolved into KЁRSED after the start of the war in Ukraine.</p>
+          <p>The project grew with each release: music, covers, music videos, cartoons and live shows formed one self-contained world.</p>
+          <div class="stats">
+            <div class="stat"><strong>500K+</strong><span>streams on digital platforms</span></div>
+            <div class="stat"><strong>10</strong><span>live shows in Russia</span></div>
           </div>
-        </article>
+          <p>Over the years my sound caught the attention of several major artists, including Хаски, Паша Техник, Чистая муть, New Sylveon and PopStarBills.</p>
+          <p>I also made an artistic statement in support of Sviatlana Tsikhanouskaya after the falsification of elections in Belarus in 2020.</p>
+          <div class="qrs" style="margin-top:2mm">
+            <figure class="qr sm"><img src="print_assets/qr/apple_music.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Apple Music</b><span>808RUS</span></figcaption></figure>
+            <figure class="qr sm"><img src="print_assets/qr/vk_live.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Live video</b><span>VK</span></figcaption></figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="logo"><img src="figma_assets/internet/internet_02.png" alt="Internet Shelter mark"></div>
+        <div class="text">
+          <span class="eyebrow">02 · IDM collective · live 2018</span>
+          <h2 style="font-size:30pt;line-height:1">Internet Shelter</h2>
+          <p>Russian IDM collective with a visible footprint in the alternative electronic scene. I performed in several live shows in Saint Petersburg in 2018.</p>
+          <div class="stats">
+            <div class="stat"><strong>600K+</strong><span>streams on digital platforms</span></div>
+          </div>
+          <figure class="fig">
+            <div class="pic merch"><img src="figma_assets/internet/racer_merch_photo.png" alt="Internet Shelter merch at Racer Worldwide"></div>
+            <figcaption>Racer Worldwide included Internet Shelter merch in its 2019 fall/winter collection.</figcaption>
+          </figure>
+          <div class="tracklist" style="margin-top:1mm">
+            <figure class="qr sm"><img src="print_assets/qr/shift.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Kindy King — SHIFT</b><span>YouTube</span></figcaption></figure>
+            <figure class="qr sm"><img src="print_assets/qr/rosebleed.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Yoah — rosebleed</b><span>SoundCloud</span></figcaption></figure>
+            <figure class="qr sm"><img src="print_assets/qr/d3.svg" alt=""><figcaption style="margin:0;font:inherit"><b>internetshelter — d3</b><span>SoundCloud</span></figcaption></figure>
+            <figure class="qr sm"><img src="print_assets/qr/stabat.svg" alt=""><figcaption style="margin:0;font:inherit"><b>2001s stabat mater</b><span>feeling lost · SoundCloud</span></figcaption></figure>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== 05 BACKGROUND MUSIC ===================== -->
+  <!-- ===================== 4 BACKGROUND MUSIC ===================== -->
   <section class="sheet bgm">
-    <div class="runner"><span>Music</span><span>05</span></div>
-    <div class="body">
+    <div class="runner"><span>Music</span><span>4</span></div>
+    <div class="body page-grid">
       <div class="head">
-        <span class="num">03</span>
-        <h2>Background Music</h2>
-        <p>Soundtrack works: fashion show material first, then a large-scale cryo performance.</p>
+        <div><span class="eyebrow">03 · Soundtracks</span><h2>Background music</h2></div>
+        <p>Original music for live events: a fashion show first, then a large-scale cryo performance.</p>
       </div>
-      <div class="grid">
-        <article class="box">
-          <div class="bar"><span>VINTAGEMARKETPLACE</span><span>ГЭС-2</span></div>
-          <div class="gallery">
-            <img src="figma_assets/vintage/vintage_02.jpg" alt="VintageMarketPlace look">
-            <img src="figma_assets/vintage/vintage_03.jpg" alt="VintageMarketPlace show audience">
-            <img src="figma_assets/vintage/vintage_06.png" alt="VintageMarketPlace Instagram reel">
+      <div class="two">
+        <div class="text">
+          <div class="gal">
+            <div class="pic"><img src="figma_assets/vintage/vintage_02.jpg" alt="VintageMarketPlace look"></div>
+            <div class="pic"><img src="figma_assets/vintage/vintage_03.jpg" alt="VintageMarketPlace audience"></div>
+            <div class="pic"><img src="figma_assets/vintage/vintage_06.png" alt="VintageMarketPlace reel"></div>
           </div>
-          <div class="inner">
-            <div style="display:grid;gap:2mm">
-              <h3>VintageMarketPlace</h3>
-              <p>Minimal dub-techno soundtrack for a VintageMarketPlace show at ГЭС-2, built around nostalgia, exclusivity and analog warmth.</p>
-            </div>
-            <figure class="qr sm"><img src="print_assets/qr/vintage_reel.svg" alt=""><figcaption><b>Instagram reel</b></figcaption></figure>
-          </div>
-        </article>
-        <article class="box">
-          <div class="bar"><span>ARTNAUKA</span><span>cryo-show</span></div>
-          <div class="gallery">
-            <img src="figma_assets/artnauka/art_01.png" alt="Artnauka cryo performance">
-            <img src="figma_assets/artnauka/art_02.png" alt="Artnauka stage fog">
-            <img src="figma_assets/artnauka/art_04.png" alt="Artnauka performers in fog">
-          </div>
-          <div class="inner" style="grid-template-columns:1fr">
-            <h3>Artnauka</h3>
-            <p>Original background music for a large-scale cryo performance built around cold, fog, choreography and physical movement.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== 06 BLE$K ===================== -->
-  <section class="sheet video blesk">
-    <div class="runner"><span>Video production</span><span>06</span></div>
-    <div class="body">
-      <div class="head">
-        <span class="num">04</span>
-        <h2>BLE$K</h2>
-        <p>Music video / 2025. I directed and art-directed the clip, including visual references, wardrobe language, promo materials, props and on-set execution.</p>
-      </div>
-      <div class="grid">
-        <div class="left">
-          <article class="box">
-            <div class="bar"><span>AL******AM</span><span>video direction</span></div>
-            <div class="inner">
-              <h3>АЛ******АМ</h3>
-              <p>Director and art director of the music video. I built the visual system around rough night footage, masked characters, wardrobe references, promo rollout and hand-made prop logic.</p>
-              <figure class="qr"><img src="print_assets/qr/blesk.svg" alt=""><figcaption><b>Watch music video</b><span>YouTube</span></figcaption></figure>
-            </div>
-          </article>
-          <div class="process">
-            <figure class="shot"><img src="figma_assets/blesk_process/process_01.png" alt="BLE$K wardrobe and cast process still"></figure>
-            <figure class="shot"><img src="figma_assets/blesk_process/process_02.png" alt="BLE$K wardrobe and cast process still"></figure>
-            <figure class="shot"><img src="figma_assets/blesk_process/process_03.png" alt="BLE$K prop process still"></figure>
-          </div>
+          <span class="meta-line" style="margin-top:1mm">VintageMarketPlace · ГЭС-2</span>
+          <h3>VintageMarketPlace</h3>
+          <p>Minimal dub-techno soundtrack for a VintageMarketPlace show at ГЭС-2, built around nostalgia, exclusivity and analog warmth.</p>
+          <figure class="qr sm"><img src="print_assets/qr/vintage_reel.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Instagram reel</b><span>show footage</span></figcaption></figure>
         </div>
-        <div class="stills">
-          <figure class="shot big"><img src="print_assets/stills/gifs_jzMeoB/04_night_crew_move.jpg" alt="night crew scene"></figure>
-          <figure class="shot"><img src="print_assets/stills/gifs_jzMeoB/01_blesk_title_flash.jpg" alt="title flash"></figure>
-          <figure class="shot"><img src="print_assets/stills/gifs_jzMeoB/07_masked_closeup.jpg" alt="masked closeup"></figure>
-          <figure class="shot"><img src="print_assets/stills/gifs_jzMeoB/05_sunglasses_closeup.jpg" alt="sunglasses closeup"></figure>
-          <figure class="shot"><img src="print_assets/stills/gifs_jzMeoB/02_table_crew_intro.jpg" alt="table crew scene"></figure>
-          <figure class="shot"><img src="print_assets/stills/gifs_jzMeoB/06_doorway_face.jpg" alt="doorway face"></figure>
-          <figure class="shot"><img src="print_assets/stills/gifs_jzMeoB/09_fire_hands.jpg" alt="fire hands"></figure>
-          <figure class="shot"><img src="print_assets/stills/gifs_jzMeoB/08_alpha_hand_cut.jpg" alt="hand detail"></figure>
-          <figure class="shot"><img src="print_assets/stills/gifs_jzMeoB/03_dog_mask_hit.jpg" alt="masked movement"></figure>
+        <div class="text">
+          <div class="gal">
+            <div class="pic"><img src="figma_assets/artnauka/art_01.png" alt="Artnauka cryo performance"></div>
+            <div class="pic"><img src="figma_assets/artnauka/art_02.png" alt="Artnauka stage fog"></div>
+            <div class="pic"><img src="figma_assets/artnauka/art_04.png" alt="Artnauka performers"></div>
+          </div>
+          <span class="meta-line" style="margin-top:1mm">Artnauka · cryo-show</span>
+          <h3>Artnauka</h3>
+          <p>Original background music for a large-scale cryo performance built around cold, fog, choreography and physical movement.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== 07 SAULE ===================== -->
-  <section class="sheet video saule">
-    <div class="runner"><span>Video production</span><span>07</span></div>
-    <div class="body">
+  <!-- ===================== 5 VIDEO ===================== -->
+  <section class="sheet video">
+    <div class="runner"><span>Video production</span><span>5</span></div>
+    <div class="body page-grid">
       <div class="head">
-        <span class="num">05</span>
-        <h2>Saule — Мой мир</h2>
-        <p>Music video / 2025. Line producer / production manager. Location coordination, logistics, timing and shoot-day communication.</p>
+        <div><span class="eyebrow">04 — 05 · Music videos · 2025</span><h2>Video production</h2></div>
+        <p>Direction, art direction and line production for music videos: from visual references and wardrobe to locations, logistics and the shoot day.</p>
       </div>
-      <div class="grid">
-        <div class="left">
-          <article class="box">
-            <div class="bar"><span>MOI_MIR</span><span>production</span></div>
-            <div class="inner">
-              <h3>Production support</h3>
-              <p>Line production and shoot-day coordination for the music video: locations, logistics, timing and communication between the team on set.</p>
-              <figure class="qr"><img src="print_assets/qr/saule.svg" alt=""><figcaption><b>Watch</b><span>Instagram</span></figcaption></figure>
-            </div>
-          </article>
-          <figure class="shot" style="height:42mm"><img src="print_assets/stills/gifs_moi_mir/04_hair_flip.jpg" alt="hair movement closeup"></figure>
+      <div class="two">
+        <div class="text">
+          <figure class="fig"><div class="pic still"><img src="print_assets/stills/gifs_jzMeoB/04_night_crew_move.jpg" alt="BLE$K music video still"></div><figcaption>Still from the music video</figcaption></figure>
+          <span class="meta-line">BLE$K — АЛ******АМ · director & art director</span>
+          <h3>BLE$K</h3>
+          <p>Director and art director of the music video. I built the visual system around rough night footage, masked characters, wardrobe references, promo rollout and hand-made prop logic, and handled props and on-set execution.</p>
+          <figure class="qr sm"><img src="print_assets/qr/blesk.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Watch the video</b><span>YouTube</span></figcaption></figure>
         </div>
-        <div class="stills">
-          <figure class="shot big"><img src="print_assets/stills/gifs_moi_mir/02_sun_rooftop_sway.jpg" alt="rooftop"></figure>
-          <figure class="shot"><img src="print_assets/stills/gifs_moi_mir/01_sunglasses_closeup.jpg" alt="closeup"></figure>
-          <figure class="shot"><img src="print_assets/stills/gifs_moi_mir/06_blue_room_mood.jpg" alt="blue room"></figure>
-          <figure class="shot"><img src="print_assets/stills/gifs_moi_mir/05_balcony_pose.jpg" alt="balcony pose"></figure>
-          <figure class="shot"><img src="print_assets/stills/gifs_moi_mir/03_window_gesture.jpg" alt="window gesture"></figure>
-          <figure class="shot"><img src="print_assets/stills/gifs_moi_mir/07_final_closeup.jpg" alt="final closeup"></figure>
+        <div class="text">
+          <figure class="fig"><div class="pic still"><img src="print_assets/stills/gifs_moi_mir/02_sun_rooftop_sway.jpg" alt="Saule music video still"></div><figcaption>Still from the music video</figcaption></figure>
+          <span class="meta-line">Saule — Мой мир · line producer</span>
+          <h3>Saule — Мой мир</h3>
+          <p>Line producer and production manager: location coordination, logistics, timing and communication between the team on the shoot day.</p>
+          <figure class="qr sm"><img src="print_assets/qr/saule.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Watch the video</b><span>Instagram</span></figcaption></figure>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== 08 DESIGNS ===================== -->
+  <!-- ===================== 6 DESIGNS ===================== -->
   <section class="sheet designs">
-    <div class="runner"><span>Artworks / Designs</span><span>08</span></div>
-    <div class="body">
+    <div class="runner"><span>Artworks</span><span>6</span></div>
+    <div class="body page-grid">
       <div class="head">
-        <span class="num">06</span>
-        <h2>Designs / Paintings</h2>
-        <p>Selected paintings and small visual systems. Images are placed as separate works with their own captions.</p>
+        <div><span class="eyebrow">06 · Painting & drawing</span><h2>Designs and paintings</h2></div>
+        <p>Selected paintings and small visual systems, each shown as a separate work.</p>
       </div>
-      <div class="grid">
-        <figure class="card"><img src="figma_assets/designs/design_02.png" alt="Ant Rights painting"><figcaption>Ant Rights / 2025 / acrylic, canvas</figcaption></figure>
-        <figure class="card"><img src="figma_assets/designs/design_01.png" alt="Sketch collection for Lesbian Art School"><figcaption>Sketch collection for Lesbian Art School / 2024 / Works made with RedSven during our joint educational gig in an adult art school in Tbilisi.</figcaption></figure>
+      <div class="two">
+        <figure><div class="pic contain"><img src="figma_assets/designs/design_02.png" alt="Ant Rights painting"></div><figcaption>Ant Rights, 2025. Acrylic on canvas.</figcaption></figure>
+        <figure><div class="pic contain"><img src="figma_assets/designs/design_01.png" alt="Sketch collection"></div><figcaption>Sketch collection for Lesbian Art School, 2024. Works made with RedSven during our joint educational gig at an adult art school in Tbilisi.</figcaption></figure>
       </div>
     </div>
   </section>
 
-  <!-- ===================== 09 COVERS ===================== -->
+  <!-- ===================== 7 COVERS ===================== -->
   <section class="sheet covers">
-    <div class="runner"><span>Artworks / Designs</span><span>09</span></div>
-    <div class="body">
+    <div class="runner"><span>Artworks</span><span>7</span></div>
+    <div class="body page-grid">
       <div class="head">
-        <span class="num">07</span>
-        <h2>Covers</h2>
-        <p>Selected cover art and commissions for music artists, clothing brands and recording studios. Square artwork keeps its original ratio.</p>
+        <div><span class="eyebrow">07 · Cover art</span><h2>Covers</h2></div>
+        <p>Cover art and commissions for music artists, clothing brands and recording studios.</p>
       </div>
       <div class="grid">
-        <figure class="card"><img src="figma_assets/covers/cover_01.png" alt=""><figcaption>“Ты и я” EP / KЁRSED / digital painting / 2022</figcaption></figure>
-        <figure class="card"><img src="figma_assets/covers/cover_02.png" alt=""><figcaption>“Хаски” / 808RUS / digital painting / 2021</figcaption></figure>
-        <figure class="card"><img src="figma_assets/covers/cover_03.png" alt=""><figcaption>McSqllc FD / ДЖИНС / digital painting / 2019</figcaption></figure>
-        <figure class="card"><img src="figma_assets/covers/cover_14.png" alt=""><figcaption>808 Nest extra release / collage / 2020</figcaption></figure>
-        <figure class="card"><img src="figma_assets/covers/cover_15.png" alt=""><figcaption>“Шершавый ананас” / digital painting / 2020</figcaption></figure>
-        <figure class="card"><img src="figma_assets/covers/cover_05.png" alt=""><figcaption>“ЗИМА?” / digital + acrylic marker / 2021</figcaption></figure>
-        <figure class="card"><img src="figma_assets/covers/cover_17.png" alt=""><figcaption>“СТОП” / KЁRSED / digital painting / 2024</figcaption></figure>
-        <figure class="card"><img src="figma_assets/covers/cover_07.png" alt=""><figcaption>“ЗИМА 2” / digital painting / 2025</figcaption></figure>
-        <figure class="card"><img src="figma_assets/covers/cover_18.png" alt=""><figcaption>Annette e-mail / 11:11 / label versions / 2020</figcaption></figure>
+        <figure><img src="figma_assets/covers/cover_01.png" alt=""><figcaption>“Ты и я” EP, KЁRSED. Digital painting, 2022</figcaption></figure>
+        <figure><img src="figma_assets/covers/cover_02.png" alt=""><figcaption>“Хаски”, 808RUS. Digital painting, 2021</figcaption></figure>
+        <figure><img src="figma_assets/covers/cover_03.png" alt=""><figcaption>McSqllc FD, ДЖИНС. Digital painting, 2019</figcaption></figure>
+        <figure><img src="figma_assets/covers/cover_14.png" alt=""><figcaption>808 Nest extra release. Collage, 2020</figcaption></figure>
+        <figure><img src="figma_assets/covers/cover_15.png" alt=""><figcaption>“Шершавый ананас”. Digital painting, 2020</figcaption></figure>
+        <figure><img src="figma_assets/covers/cover_05.png" alt=""><figcaption>“ЗИМА?”. Digital and acrylic marker, 2021</figcaption></figure>
+        <figure><img src="figma_assets/covers/cover_17.png" alt=""><figcaption>“СТОП”, KЁRSED. Digital painting, 2024</figcaption></figure>
+        <figure><img src="figma_assets/covers/cover_07.png" alt=""><figcaption>“ЗИМА 2”. Digital painting, 2025</figcaption></figure>
+        <figure><img src="figma_assets/covers/cover_18.png" alt=""><figcaption>Annette e-mail, 11:11. Label versions, 2020</figcaption></figure>
       </div>
     </div>
   </section>
 
-  <!-- ===================== 10 GRABBER ===================== -->
+  <!-- ===================== 8 GRABBER ===================== -->
   <section class="sheet grabber">
-    <div class="runner"><span>Artworks / Designs</span><span>10</span></div>
-    <div class="body">
+    <div class="runner"><span>Illustration & writing</span><span>8</span></div>
+    <div class="body page-grid">
       <div class="head">
-        <span class="num">08</span>
-        <h2>Grabber</h2>
-        <p>Grabber Academy / digital illustrations and articles / 2022. Editorial illustrations for philosophy, crypto history and Web3 explainers.</p>
+        <div><span class="eyebrow">08 · Grabber Academy · 2022</span><h2>Grabber</h2></div>
+        <p>Editorial illustrations and articles on philosophy, crypto history and Web3.</p>
       </div>
-      <div class="grid">
-        <article class="box" style="align-self:start">
-          <div class="bar"><span>GRABBER_ACADEMY</span><span>2022</span></div>
-          <div class="inner">
-            <h3>Writer / designer / illustrator</h3>
-            <p>Illustrated educational articles on philosophy, cryptocurrency history and Web3. The series translated technical concepts into accessible editorial images and led to collaborations with crypto platforms including Algem and Astar.</p>
-            <figure class="qr"><img src="print_assets/qr/grabber.svg" alt=""><figcaption><b>Grabber Academy</b><span>grabber.network/academy</span></figcaption></figure>
-          </div>
-        </article>
+      <div class="two">
+        <div class="text">
+          <span class="meta-line">Writer · designer · illustrator</span>
+          <h3>Illustrated explainers</h3>
+          <p>Illustrated educational articles on philosophy, cryptocurrency history and Web3. The series translated technical concepts into accessible editorial images and led to collaborations with crypto platforms including Algem and Astar.</p>
+          <figure class="qr sm" style="margin-top:2mm"><img src="print_assets/qr/grabber.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Grabber Academy</b><span>grabber.network/academy</span></figcaption></figure>
+        </div>
         <div class="editorial">
-          <figure class="card wide"><img src="figma_assets/grabber/grabber_07.png" alt=""><figcaption>Smart contract / Web3 explainer</figcaption></figure>
-          <figure class="card wide"><img src="figma_assets/grabber/grabber_06.png" alt=""><figcaption>Editorial spread / crypto history</figcaption></figure>
-          <figure class="card"><img src="figma_assets/grabber/grabber_03.png" alt=""><figcaption>EVM / technical explainer</figcaption></figure>
-          <figure class="card"><img src="figma_assets/grabber/grabber_04.png" alt=""><figcaption>Philosophy / platform metaphor</figcaption></figure>
-          <figure class="card"><img src="figma_assets/grabber/grabber_08.png" alt=""><figcaption>Token mechanics / editorial image</figcaption></figure>
+          <figure class="fig wide"><div class="pic"><img src="figma_assets/grabber/grabber_07.png" alt=""></div><figcaption>Smart contract, Web3 explainer</figcaption></figure>
+          <figure class="fig wide"><div class="pic"><img src="figma_assets/grabber/grabber_06.png" alt=""></div><figcaption>Editorial spread, crypto history</figcaption></figure>
+          <figure class="fig"><div class="pic"><img src="figma_assets/grabber/grabber_03.png" alt=""></div><figcaption>EVM, technical explainer</figcaption></figure>
+          <figure class="fig"><div class="pic"><img src="figma_assets/grabber/grabber_04.png" alt=""></div><figcaption>Philosophy, platform metaphor</figcaption></figure>
+          <figure class="fig"><div class="pic"><img src="figma_assets/grabber/grabber_08.png" alt=""></div><figcaption>Token mechanics</figcaption></figure>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== 11 KE ===================== -->
+  <!-- ===================== 9 KE ===================== -->
   <section class="sheet ke">
-    <div class="runner"><span>Fashion</span><span>11</span></div>
-    <div class="body">
+    <div class="runner"><span>Fashion</span><span>9</span></div>
+    <div class="body page-grid">
       <div class="head">
-        <span class="num">09</span>
-        <h2>KЁ</h2>
-        <p>Clothing brand concept and bandana pattern: character sketches, styling language, hidden messages, bunny character and diamond-shaped silhouette.</p>
+        <div><span class="eyebrow">09 · Clothing concept</span><h2>KЁ</h2></div>
+        <p>Clothing brand concept and bandana pattern: character sketches, styling language, hidden messages and a diamond-shaped silhouette.</p>
       </div>
       <div class="grid">
-        <div class="col a">
-          <article class="box">
-            <div class="bar"><span>KE_CLOTHING</span><span>concept</span></div>
-            <div class="inner">
-              <h3>Clothing world</h3>
-              <p>A clothing-world concept built through character sketches, styling language and early production planning: hip-hop, glamour and childhood nostalgia treated as one visual system.</p>
-              <p>The bandana reinvents the classic paisley pattern with hidden messages, a custom bunny character and a diamond-shaped cut for a more distinct silhouette.</p>
-            </div>
-          </article>
-          <div class="pair refs">
-            <figure class="card"><img src="figma_assets/ke/ref_02.png" alt=""><figcaption>Styling reference</figcaption></figure>
-            <figure class="card"><img src="figma_assets/ke/ref_04.png" alt=""><figcaption>Styling reference</figcaption></figure>
-          </div>
+        <div class="text">
+          <h3>A clothing world</h3>
+          <p>A clothing-world concept built through character sketches, styling language and early production planning: hip-hop, glamour and childhood nostalgia treated as one visual system.</p>
+          <p>The bandana reinvents the classic paisley pattern with hidden messages, a custom bunny character and a diamond-shaped cut for a more distinct silhouette.</p>
         </div>
-        <figure class="card"><img src="figma_assets/ke/bandana_01.png" alt="KЁ bandana on model"><figcaption>KЁ Bandana / silhouette test</figcaption></figure>
-        <div class="col c">
-          <div class="pair">
-            <figure class="card"><img src="figma_assets/ke/pattern_black.png" alt=""><figcaption>Paisley system / black</figcaption></figure>
-            <figure class="card"><img src="figma_assets/ke/pattern_alt_01.png" alt=""><figcaption>Paisley system / white</figcaption></figure>
-          </div>
-          <figure class="card"><img src="figma_assets/ke/characters_02.png" alt=""><figcaption>Character / styling exploration</figcaption></figure>
-        </div>
+        <figure class="fig"><div class="pic"><img src="figma_assets/ke/bandana_01.png" alt="KЁ bandana on model"></div><figcaption>KЁ bandana, silhouette test</figcaption></figure>
+        <figure class="fig"><div class="pic"><img src="figma_assets/ke/pattern_black.png" alt="Black paisley pattern"></div><figcaption>Paisley system, black</figcaption></figure>
+        <figure class="fig"><div class="pic"><img src="figma_assets/ke/characters_02.png" alt="Character sketches"></div><figcaption>Character and styling exploration</figcaption></figure>
       </div>
     </div>
   </section>
 
-  <!-- ===================== 12 CONTACT ===================== -->
+  <!-- ===================== 10 CONTACT ===================== -->
   <section class="sheet contact">
-    <div class="runner"><span>Contact</span><span>12</span></div>
+    <div class="runner"><span>Contact</span><span>10</span></div>
     <div class="body">
       <div style="align-self:end">
-        <h2>Contact</h2>
-        <p class="lead">Nikita Sokolov / music, video, writing, illustration, art direction, tablature moderation.</p>
+        <span class="eyebrow">Nikita Sokolov · Tbilisi, Georgia</span>
+        <h2 style="margin-top:2mm">Contact</h2>
+        <p class="lead">Music, video, writing, illustration, art direction and tablature editing.</p>
       </div>
       <div>
         <div class="qrs">
-          <figure class="qr lg"><img src="print_assets/qr/site.svg" alt=""><figcaption><b>Web portfolio</b><span>nikitakersed.github.io/ nikita-sokolov-portfolio</span></figcaption></figure>
-          <figure class="qr lg"><img src="print_assets/qr/instagram.svg" alt=""><figcaption><b>Instagram</b><span>@nikitakersed</span></figcaption></figure>
-          <figure class="qr lg"><img src="print_assets/qr/tg_channel.svg" alt=""><figcaption><b>Telegram channel</b><span>t.me/kersedboi</span></figcaption></figure>
-          <figure class="qr lg"><img src="print_assets/qr/telegram.svg" alt=""><figcaption><b>Telegram</b><span>t.me/nikitakersed</span></figcaption></figure>
+          <figure class="qr lg"><img src="print_assets/qr/site.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Web portfolio</b><span>nikitakersed.github.io/<br>nikita-sokolov-portfolio</span></figcaption></figure>
+          <figure class="qr lg"><img src="print_assets/qr/instagram.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Instagram</b><span>@nikitakersed</span></figcaption></figure>
+          <figure class="qr lg"><img src="print_assets/qr/tg_channel.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Telegram channel</b><span>t.me/kersedboi</span></figcaption></figure>
+          <figure class="qr lg"><img src="print_assets/qr/telegram.svg" alt=""><figcaption style="margin:0;font:inherit"><b>Telegram</b><span>t.me/nikitakersed</span></figcaption></figure>
         </div>
-        <p class="fine">Print edition of the web portfolio. Video and animated pieces are shown as still frames; scan the codes to watch and listen.</p>
+        <p class="fine">Print edition of the web portfolio. Videos are shown as single stills; scan the codes to watch and listen.</p>
       </div>
     </div>
   </section>
